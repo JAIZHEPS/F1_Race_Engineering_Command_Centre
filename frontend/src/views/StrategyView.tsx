@@ -15,7 +15,7 @@ import type { StrategyResponse } from '../types';
 export function StrategyView() {
   const { data, loading, error } = useApi<StrategyResponse>('/api/strategy');
 
-  if (loading) return <div className="text-xs font-mono-num text-[#64748B] p-4">LOADING STRATEGY WALL…</div>;
+  if (loading) return <div className="text-xs font-mono-num text-[#8C8C8C] p-4">LOADING STRATEGY WALL…</div>;
   if (error || !data) return <div className="text-xs text-[#E10600] p-4">Error: {error}</div>;
 
   const topPattern = data.patterns[0];
@@ -51,23 +51,23 @@ export function StrategyView() {
       </div>
 
       {/* Authentic F1 Pit-Wall Tire Stint Gantt Matrix */}
-      <div className="bg-[#0B101A] border border-[#1E2736] rounded-md p-3">
+      <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-3">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8]">
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#A8A8A8]">
             Full-Field Tire Stint Strategy Wall (Ordered by Avg Pace)
           </span>
           <div className="flex items-center gap-3 text-[10px] font-mono-num">
-            <span className="flex items-center gap-1.5 text-[#F1F5F9]">
+            <span className="flex items-center gap-1.5 text-[#FFFFFF]">
               <span className="w-3 h-3 rounded-sm bg-[#E10600]" /> SOFT
             </span>
-            <span className="flex items-center gap-1.5 text-[#F1F5F9]">
+            <span className="flex items-center gap-1.5 text-[#FFFFFF]">
               <span className="w-3 h-3 rounded-sm bg-[#E5E7EB]" /> HARD
             </span>
           </div>
         </div>
 
         {/* Lap ruler header */}
-        <div className="grid grid-cols-[62px_1fr_54px] items-center gap-2 pb-1.5 mb-1 border-b border-[#1E2736] text-[9.5px] font-mono-num text-[#64748B]">
+        <div className="grid grid-cols-[62px_1fr_54px] items-center gap-2 pb-1.5 mb-1 border-b border-[#242424] text-[9.5px] font-mono-num text-[#8C8C8C]">
           <span>DRV</span>
           <div className="relative h-3">
             {lapTicks.map((t) => (
@@ -87,7 +87,7 @@ export function StrategyView() {
           {data.drivers.map((d) => (
             <div
               key={d.driver_number}
-              className="grid grid-cols-[62px_1fr_54px] items-center gap-2 py-[2px] hover:bg-[#121927] rounded px-0.5 transition-colors"
+              className="grid grid-cols-[62px_1fr_54px] items-center gap-2 py-[2px] hover:bg-[#141414] rounded px-0.5 transition-colors"
             >
               <div className="flex items-center gap-1.5">
                 <span
@@ -99,7 +99,7 @@ export function StrategyView() {
                 </span>
               </div>
 
-              <div className="relative h-5 bg-[#070B12] rounded overflow-hidden border border-[#192231]">
+              <div className="relative h-5 bg-[#050505] rounded overflow-hidden border border-[#262626]">
                 {d.stints.map((s) => {
                   const leftPct = ((s.lap_start - 1) / data.max_lap) * 100;
                   const widthPct = (s.length / data.max_lap) * 100;
@@ -107,10 +107,10 @@ export function StrategyView() {
                   return (
                     <div
                       key={s.stint_number}
-                      className={`absolute top-0 bottom-0 flex items-center justify-center font-mono-num text-[9.5px] font-bold border-r-2 border-[#070B12] transition-opacity hover:opacity-90 ${
+                      className={`absolute top-0 bottom-0 flex items-center justify-center font-mono-num text-[9.5px] font-bold border-r-2 border-[#050505] transition-opacity hover:opacity-90 ${
                         isSoft
                           ? 'bg-[#E10600]/90 text-white'
-                          : 'bg-[#E2E8F0] text-[#0B101A]'
+                          : 'bg-[#E2E8F0] text-[#0A0A0A]'
                       }`}
                       style={{ left: `${leftPct}%`, width: `${widthPct}%` }}
                       title={`${d.driver_code} Stint ${s.stint_number}: ${s.compound} · Laps ${s.lap_start}–${s.lap_end} (${s.length} laps)${
@@ -123,7 +123,7 @@ export function StrategyView() {
                 })}
               </div>
 
-              <div className="font-mono-num text-[10px] text-right text-[#8B9BB4]">
+              <div className="font-mono-num text-[10px] text-right text-[#A8A8A8]">
                 {d.transitions} {d.transitions === 1 ? 'stop' : 'stops'}
               </div>
             </div>
@@ -133,16 +133,16 @@ export function StrategyView() {
 
       {/* Patterns + Compound length summary */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-        <div className="bg-[#0B101A] border border-[#1E2736] rounded-md p-3">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8] mb-2">
+        <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-3">
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#A8A8A8] mb-2">
             Strategy Sequence Frequency
           </div>
           <div className="h-[190px]">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data.patterns} layout="vertical" margin={{ top: 4, right: 18, left: 10, bottom: 2 }}>
-                <CartesianGrid stroke="#1A2332" strokeDasharray="3 3" horizontal={false} />
-                <XAxis type="number" allowDecimals={false} tick={{ fill: '#7D8DA6', fontSize: 10, fontFamily: 'JetBrains Mono' }} axisLine={{ stroke: '#222E42' }} tickLine={false} />
-                <YAxis type="category" dataKey="sequence" width={145} tick={{ fill: '#CBD5E1', fontSize: 9.5, fontFamily: 'JetBrains Mono' }} axisLine={false} tickLine={false} />
+                <CartesianGrid stroke="#1F1F1F" strokeDasharray="3 3" horizontal={false} />
+                <XAxis type="number" allowDecimals={false} tick={{ fill: '#969696', fontSize: 10, fontFamily: 'JetBrains Mono' }} axisLine={{ stroke: '#333333' }} tickLine={false} />
+                <YAxis type="category" dataKey="sequence" width={145} tick={{ fill: '#D9D9D9', fontSize: 9.5, fontFamily: 'JetBrains Mono' }} axisLine={false} tickLine={false} />
                 <Tooltip contentStyle={TOOLTIP_STYLE} />
                 <Bar dataKey="drivers" name="Drivers" fill="#00D4FF" radius={[0, 3, 3, 0]} barSize={16} />
               </BarChart>
@@ -150,21 +150,21 @@ export function StrategyView() {
           </div>
         </div>
 
-        <div className="bg-[#0B101A] border border-[#1E2736] rounded-md p-3">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8] mb-2">
+        <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-3">
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#A8A8A8] mb-2">
             Stint Length Summary by Compound
           </div>
           <div className="space-y-2.5 font-mono-num text-[11px]">
             {data.length_stats.map((ls) => (
-              <div key={ls.compound} className="bg-[#111827] border border-[#1E2736] rounded p-3">
+              <div key={ls.compound} className="bg-[#121212] border border-[#242424] rounded p-3">
                 <div className="flex items-center justify-between mb-1.5">
                   <span className="font-bold text-white flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: ls.color }} />
                     {ls.compound}
                   </span>
-                  <span className="text-[#8B9BB4]">{ls.count} stints</span>
+                  <span className="text-[#A8A8A8]">{ls.count} stints</span>
                 </div>
-                <div className="grid grid-cols-4 gap-2 text-[10px] text-[#94A3B8]">
+                <div className="grid grid-cols-4 gap-2 text-[10px] text-[#A8A8A8]">
                   <div>MIN <span className="block text-white font-bold text-[12px]">{ls.min}L</span></div>
                   <div>MED <span className="block text-white font-bold text-[12px]">{ls.median}L</span></div>
                   <div>AVG <span className="block text-[#00D4FF] font-bold text-[12px]">{ls.mean}L</span></div>

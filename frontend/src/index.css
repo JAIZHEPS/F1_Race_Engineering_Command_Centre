@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  /* Official Formula1.com dark theme palette */
-  --f1-bg: #15151e;
-  --f1-bg-deep: #0e0e15;
-  --f1-surface: #1d1d29;
-  --f1-surface-elevated: #252535;
-  --f1-border: #333346;
-  --f1-border-strong: #4a4a63;
+  /* Pitch-black Formula1.com inspired palette (zero blue tint) */
+  --f1-bg: #000000;
+  --f1-bg-deep: #050505;
+  --f1-surface: #0b0b0b;
+  --f1-surface-elevated: #141414;
+  --f1-border: #262626;
+  --f1-border-strong: #3d3d3d;
   --f1-red: #e10600;
   --f1-red-hover: #ff1e16;
   --f1-cyan: #00d4ff;
@@ -15,8 +15,8 @@
   --f1-amber: #ffd12e;
   --f1-purple: #b138ff;
   --text-primary: #ffffff;
-  --text-secondary: #b6b6c9;
-  --text-muted: #7f7f99;
+  --text-secondary: #a8a8a8;
+  --text-muted: #707070;
 }
 
 * {
@@ -28,8 +28,8 @@ body,
 #root {
   height: 100%;
   margin: 0;
-  background: var(--f1-bg);
-  color: var(--text-primary);
+  background: #000000;
+  color: #ffffff;
   font-family: "Titillium Web", "Segoe UI", system-ui, sans-serif;
 }
 
@@ -56,52 +56,43 @@ body,
   font-variant-numeric: tabular-nums;
 }
 
-/* Main dark background matching formula1.com */
+/* Pure pitch-black canvas */
 .pitwall-canvas {
-  background-color: #15151e;
+  background-color: #000000;
 }
 
-/* Hardware / Editorial F1 Monitor Frame */
+/* Clean flat editorial frame */
 .pitwall-frame {
-  background: #1a1a25;
-  border: 1px solid #2e2e40;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  background: #0a0a0a;
+  border: 1px solid #242424;
 }
 
 .pitwall-frame:hover {
-  border-color: #3f3f57;
+  border-color: #363636;
 }
 
-/* Signature Formula1.com card with rounded top-right red/team accent border */
+/* Clean flat neutral surface (replaces repetitive glowing corner boxes) */
 .f1-corner-card {
   position: relative;
-  background: #1e1e2b;
+  background: #0c0c0c;
   border-top: 2px solid var(--card-accent, #e10600);
-  border-right: 2px solid var(--card-accent, #e10600);
-  border-bottom: 1px solid #2e2e40;
-  border-left: 1px solid #2e2e40;
-  border-top-right-radius: 14px;
-  border-bottom-right-radius: 6px;
-  border-bottom-left-radius: 6px;
-  border-top-left-radius: 6px;
-  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+  border-right: 1px solid #242424;
+  border-bottom: 1px solid #242424;
+  border-left: 1px solid #242424;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .f1-corner-card:hover {
-  background: #252536;
-  transform: translateY(-2px);
+  background: #141414;
 }
 
-/* Signature Formula1.com section heading border */
+/* Bold Formula1.com section rule */
 .f1-heading-frame {
-  border-top: 6px solid #e10600;
-  border-right: 6px solid #e10600;
-  border-top-right-radius: 18px;
+  border-top: 4px solid #e10600;
   padding-top: 10px;
-  padding-right: 16px;
 }
 
-/* Official F1-style slant badge */
+/* Slanted F1 tag */
 .f1-slant {
   transform: skewX(-12deg);
 }
@@ -109,19 +100,19 @@ body,
   transform: skewX(12deg);
 }
 
-/* Scrollbar */
+/* Minimal dark scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #12121a;
+  background: #050505;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #38384d;
-  border-radius: 4px;
+  background: #2f2f2f;
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -161,13 +152,22 @@ body,
   animation: status-pulse 2s ease-in-out infinite;
 }
 
-/* Hero editorial gradient overlay */
+/* Pure pitch-black editorial vignette overlays (zero blue tint) */
 .f1-hero-vignette {
   background: linear-gradient(
     180deg,
-    rgba(21, 21, 30, 0.25) 0%,
-    rgba(21, 21, 30, 0.08) 38%,
-    rgba(21, 21, 30, 0.72) 72%,
-    rgba(21, 21, 30, 0.98) 100%
+    rgba(0, 0, 0, 0.28) 0%,
+    rgba(0, 0, 0, 0.08) 38%,
+    rgba(0, 0, 0, 0.72) 72%,
+    #000000 100%
+  );
+}
+
+.f1-frame-scrim {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.92) 0%,
+    rgba(0, 0, 0, 0.74) 48%,
+    rgba(0, 0, 0, 0.28) 100%
   );
 }

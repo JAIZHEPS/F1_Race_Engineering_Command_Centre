@@ -25,19 +25,19 @@ export function ThrottleBrakeView() {
     `/api/telemetry?scope=${scope}&resample=${resample}`,
   );
 
-  if (loading) return <div className="text-xs font-mono-num text-[#64748B] p-4">LOADING CONTROLS TRACE…</div>;
+  if (loading) return <div className="text-xs font-mono-num text-[#8C8C8C] p-4">LOADING CONTROLS TRACE…</div>;
   if (error || !data) return <div className="text-xs text-[#E10600] p-4">Error: {error}</div>;
 
   const { kpis, timeline, throttle_bands } = data;
 
   return (
     <div className="space-y-3.5">
-      <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0B101A] border border-[#1E2736] rounded-md px-3 py-2">
-        <div className="flex items-center gap-1 bg-[#121927] border border-[#243146] rounded p-0.5 text-[10.5px] font-semibold">
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0A0A0A] border border-[#242424] rounded-md px-3 py-2">
+        <div className="flex items-center gap-1 bg-[#141414] border border-[#333333] rounded p-0.5 text-[10.5px] font-semibold">
           <button
             onClick={() => setScope('full')}
             className={`px-2.5 py-1 rounded cursor-pointer ${
-              scope === 'full' ? 'bg-[#00E676] text-[#07090E]' : 'text-[#8B9BB4] hover:text-white'
+              scope === 'full' ? 'bg-[#00E676] text-[#07090E]' : 'text-[#A8A8A8] hover:text-white'
             }`}
           >
             FULL SESSION
@@ -45,7 +45,7 @@ export function ThrottleBrakeView() {
           <button
             onClick={() => setScope('moving')}
             className={`px-2.5 py-1 rounded cursor-pointer ${
-              scope === 'moving' ? 'bg-[#00E676] text-[#07090E]' : 'text-[#8B9BB4] hover:text-white'
+              scope === 'moving' ? 'bg-[#00E676] text-[#07090E]' : 'text-[#A8A8A8] hover:text-white'
             }`}
           >
             MOVING ONLY
@@ -59,7 +59,7 @@ export function ThrottleBrakeView() {
               className={`font-mono-num px-2 py-0.5 rounded border text-[10.5px] cursor-pointer ${
                 resample === w
                   ? 'border-[#00E676] bg-[#00E676]/20 text-white'
-                  : 'border-[#243146] bg-[#121927] text-[#8B9BB4]'
+                  : 'border-[#333333] bg-[#141414] text-[#A8A8A8]'
               }`}
             >
               {w}
@@ -101,24 +101,24 @@ export function ThrottleBrakeView() {
         <strong>Signal Definition:</strong> OpenF1 <code>brake</code> is a recorded <strong>binary switch ({kpis.brake_unique_values.join(' / ')})</strong>, <strong>not hydraulic brake pressure (bar)</strong>. Charts show % of samples active per interval.
       </NoteBanner>
 
-      <div className="bg-[#0B101A] border border-[#1E2736] rounded-md p-3">
+      <div className="bg-[#0A0A0A] border border-[#242424] rounded-md p-3">
         <div className="text-[11px] font-semibold uppercase tracking-wider text-[#00E676] mb-2">
           01 / Throttle Input ({resample} avg)
         </div>
         <div className="h-[180px]">
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={timeline} margin={{ top: 4, right: 10, left: -16, bottom: 2 }}>
-              <CartesianGrid stroke="#1A2332" strokeDasharray="3 3" vertical={false} />
+              <CartesianGrid stroke="#1F1F1F" strokeDasharray="3 3" vertical={false} />
               <XAxis
                 dataKey="ts"
                 minTickGap={45}
-                tick={{ fill: '#7D8DA6', fontSize: 10, fontFamily: 'JetBrains Mono' }}
-                axisLine={{ stroke: '#222E42' }}
+                tick={{ fill: '#969696', fontSize: 10, fontFamily: 'JetBrains Mono' }}
+                axisLine={{ stroke: '#333333' }}
                 tickLine={false}
               />
               <YAxis
                 domain={[0, 105]}
-                tick={{ fill: '#7D8DA6', fontSize: 10, fontFamily: 'JetBrains Mono' }}
+                tick={{ fill: '#969696', fontSize: 10, fontFamily: 'JetBrains Mono' }}
                 axisLine={false}
                 tickLine={false}
               />
@@ -137,24 +137,24 @@ export function ThrottleBrakeView() {
         </div>
       </div>
 
-      <div className="bg-[#0B101A] border border-[#1E2736] rounded-md p-3">
+      <div className="bg-[#0A0A0A] border border-[#242424] rounded-md p-3">
         <div className="text-[11px] font-semibold uppercase tracking-wider text-[#FF5A5F] mb-2">
           02 / Recorded Brake Signal Active ({resample} avg)
         </div>
         <div className="h-[180px]">
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={timeline} margin={{ top: 4, right: 10, left: -16, bottom: 2 }}>
-              <CartesianGrid stroke="#1A2332" strokeDasharray="3 3" vertical={false} />
+              <CartesianGrid stroke="#1F1F1F" strokeDasharray="3 3" vertical={false} />
               <XAxis
                 dataKey="ts"
                 minTickGap={45}
-                tick={{ fill: '#7D8DA6', fontSize: 10, fontFamily: 'JetBrains Mono' }}
-                axisLine={{ stroke: '#222E42' }}
+                tick={{ fill: '#969696', fontSize: 10, fontFamily: 'JetBrains Mono' }}
+                axisLine={{ stroke: '#333333' }}
                 tickLine={false}
               />
               <YAxis
                 domain={[0, 105]}
-                tick={{ fill: '#7D8DA6', fontSize: 10, fontFamily: 'JetBrains Mono' }}
+                tick={{ fill: '#969696', fontSize: 10, fontFamily: 'JetBrains Mono' }}
                 axisLine={false}
                 tickLine={false}
               />
@@ -173,22 +173,22 @@ export function ThrottleBrakeView() {
         </div>
       </div>
 
-      <div className="bg-[#0B101A] border border-[#1E2736] rounded-md p-3">
-        <div className="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8] mb-2">
+      <div className="bg-[#0A0A0A] border border-[#242424] rounded-md p-3">
+        <div className="text-[11px] font-semibold uppercase tracking-wider text-[#A8A8A8] mb-2">
           Throttle Application Bands
         </div>
         <div className="h-[175px]">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={throttle_bands} margin={{ top: 4, right: 10, left: -12, bottom: 2 }}>
-              <CartesianGrid stroke="#1A2332" strokeDasharray="3 3" vertical={false} />
+              <CartesianGrid stroke="#1F1F1F" strokeDasharray="3 3" vertical={false} />
               <XAxis
                 dataKey="band"
-                tick={{ fill: '#CBD5E1', fontSize: 10, fontFamily: 'JetBrains Mono' }}
-                axisLine={{ stroke: '#222E42' }}
+                tick={{ fill: '#D9D9D9', fontSize: 10, fontFamily: 'JetBrains Mono' }}
+                axisLine={{ stroke: '#333333' }}
                 tickLine={false}
               />
               <YAxis
-                tick={{ fill: '#7D8DA6', fontSize: 10, fontFamily: 'JetBrains Mono' }}
+                tick={{ fill: '#969696', fontSize: 10, fontFamily: 'JetBrains Mono' }}
                 axisLine={false}
                 tickLine={false}
               />

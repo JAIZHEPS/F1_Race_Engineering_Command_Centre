@@ -36,7 +36,7 @@ export function DriversView() {
     });
   }, [data, teamFilter, sortBy, sortAsc]);
 
-  if (loading) return <div className="text-xs font-mono-num text-[#64748B] p-4">LOADING TIMING SHEET…</div>;
+  if (loading) return <div className="text-xs font-mono-num text-[#8C8C8C] p-4">LOADING TIMING SHEET…</div>;
   if (error || !data) return <div className="text-xs text-[#E10600] p-4">Error: {error}</div>;
 
   const bestAvg = [...filtered].sort((a, b) => a.average_lap - b.average_lap)[0];
@@ -56,15 +56,15 @@ export function DriversView() {
   return (
     <div className="space-y-3.5">
       {/* Controls Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0B101A] border border-[#1E2736] rounded-md px-3 py-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0A0A0A] border border-[#242424] rounded-md px-3 py-2">
         <div className="flex items-center gap-2">
-          <label className="text-[10px] uppercase tracking-wider text-[#64748B] font-semibold">
+          <label className="text-[10px] uppercase tracking-wider text-[#8C8C8C] font-semibold">
             Team
           </label>
           <select
             value={teamFilter}
             onChange={(e) => setTeamFilter(e.target.value)}
-            className="bg-[#121927] border border-[#243146] rounded px-2 py-1 text-[11.5px] text-[#F1F5F9] focus:outline-none focus:border-[#00D4FF]"
+            className="bg-[#141414] border border-[#333333] rounded px-2 py-1 text-[11.5px] text-[#FFFFFF] focus:outline-none focus:border-[#00D4FF]"
           >
             <option value="ALL">All Teams (10)</option>
             {data.teams.map((t) => (
@@ -75,7 +75,7 @@ export function DriversView() {
           </select>
         </div>
 
-        <div className="flex items-center gap-1 bg-[#121927] border border-[#243146] rounded p-0.5 text-[10.5px] font-semibold">
+        <div className="flex items-center gap-1 bg-[#141414] border border-[#333333] rounded p-0.5 text-[10.5px] font-semibold">
           {(
             [
               ['average_lap', 'AVG'],
@@ -89,7 +89,7 @@ export function DriversView() {
               className={`px-2.5 py-1 rounded cursor-pointer transition-colors ${
                 metric === k
                   ? 'bg-[#E10600] text-white'
-                  : 'text-[#8B9BB4] hover:text-white'
+                  : 'text-[#A8A8A8] hover:text-white'
               }`}
             >
               {lbl}
@@ -131,8 +131,8 @@ export function DriversView() {
       )}
 
       {/* Ranked Chart */}
-      <div className="bg-[#0B101A] border border-[#1E2736] rounded-md p-3">
-        <div className="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8] mb-2">
+      <div className="bg-[#0A0A0A] border border-[#242424] rounded-md p-3">
+        <div className="text-[11px] font-semibold uppercase tracking-wider text-[#A8A8A8] mb-2">
           Ranked by {metric.replace('_', ' ')} (seconds)
         </div>
         <div style={{ height: Math.max(200, chartRows.length * 22 + 30) }}>
@@ -142,19 +142,19 @@ export function DriversView() {
               layout="vertical"
               margin={{ top: 4, right: 24, left: 6, bottom: 4 }}
             >
-              <CartesianGrid stroke="#1A2332" strokeDasharray="3 3" horizontal={false} />
+              <CartesianGrid stroke="#1F1F1F" strokeDasharray="3 3" horizontal={false} />
               <XAxis
                 type="number"
                 domain={['dataMin - 0.8', 'dataMax + 0.8']}
-                tick={{ fill: '#7D8DA6', fontSize: 10, fontFamily: 'JetBrains Mono' }}
-                axisLine={{ stroke: '#222E42' }}
+                tick={{ fill: '#969696', fontSize: 10, fontFamily: 'JetBrains Mono' }}
+                axisLine={{ stroke: '#333333' }}
                 tickLine={false}
               />
               <YAxis
                 type="category"
                 dataKey="driver_code"
                 width={42}
-                tick={{ fill: '#F1F5F9', fontSize: 11, fontFamily: 'JetBrains Mono', fontWeight: 600 }}
+                tick={{ fill: '#FFFFFF', fontSize: 11, fontFamily: 'JetBrains Mono', fontWeight: 600 }}
                 axisLine={false}
                 tickLine={false}
               />
@@ -174,11 +174,11 @@ export function DriversView() {
       </div>
 
       {/* Timing Classification Table */}
-      <div className="bg-[#0B101A] border border-[#1E2736] rounded-md overflow-hidden">
+      <div className="bg-[#0A0A0A] border border-[#242424] rounded-md overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-[#0E1420] border-b border-[#1E2736] text-[10px] font-semibold uppercase tracking-wider text-[#6D7E98]">
+              <tr className="bg-[#111111] border-b border-[#242424] text-[10px] font-semibold uppercase tracking-wider text-[#8C8C8C]">
                 <th className="px-2.5 py-2 cursor-pointer hover:text-white" onClick={() => handleSort('pos')}>
                   P
                 </th>
@@ -202,10 +202,10 @@ export function DriversView() {
                 <th className="px-2.5 py-2 hidden md:table-cell">Stints</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#151D2B] font-mono-num text-[11px]">
+            <tbody className="divide-y divide-[#1C1C1C] font-mono-num text-[11px]">
               {filtered.map((d) => (
-                <tr key={d.driver_number} className="hover:bg-[#121927] transition-colors">
-                  <td className="px-2.5 py-1.5 font-bold text-[#94A3B8]">{d.pos}</td>
+                <tr key={d.driver_number} className="hover:bg-[#141414] transition-colors">
+                  <td className="px-2.5 py-1.5 font-bold text-[#A8A8A8]">{d.pos}</td>
                   <td className="px-2.5 py-1.5">
                     <span className="flex items-center gap-2 font-sans">
                       <span
@@ -213,13 +213,13 @@ export function DriversView() {
                         style={{ backgroundColor: d.team_color }}
                       />
                       <span className="font-display font-bold text-white">{d.driver_code}</span>
-                      <span className="text-[10px] text-[#64748B]">#{d.driver_number}</span>
+                      <span className="text-[10px] text-[#8C8C8C]">#{d.driver_number}</span>
                     </span>
                   </td>
-                  <td className="px-2.5 py-1.5 font-sans text-[#94A3B8] hidden sm:table-cell">
+                  <td className="px-2.5 py-1.5 font-sans text-[#A8A8A8] hidden sm:table-cell">
                     {d.team}
                   </td>
-                  <td className="px-2.5 py-1.5 text-right text-[#F1F5F9]">
+                  <td className="px-2.5 py-1.5 text-right text-[#FFFFFF]">
                     {d.average_lap.toFixed(3)}
                   </td>
                   <td
@@ -229,13 +229,13 @@ export function DriversView() {
                   >
                     {d.fastest_lap.toFixed(3)}
                   </td>
-                  <td className="px-2.5 py-1.5 text-right text-[#94A3B8]">
+                  <td className="px-2.5 py-1.5 text-right text-[#A8A8A8]">
                     {d.slowest_lap.toFixed(3)}
                   </td>
                   <td className="px-2.5 py-1.5 text-right text-[#00D4FF]">
                     {d.st_max ? `${d.st_max}` : '—'}
                   </td>
-                  <td className="px-2.5 py-1.5 text-right text-[#CBD5E1]">{d.total_laps}</td>
+                  <td className="px-2.5 py-1.5 text-right text-[#D9D9D9]">{d.total_laps}</td>
                   <td className="px-2.5 py-1.5 hidden md:table-cell">
                     <div className="flex items-center gap-1">
                       {d.compounds.map((c, i) => (

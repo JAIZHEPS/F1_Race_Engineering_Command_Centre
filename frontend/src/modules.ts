@@ -113,11 +113,11 @@ export const MODULE_MAP: Record<ModuleId, ModuleMeta> = Object.fromEntries(
 ) as Record<ModuleId, ModuleMeta>;
 
 export const TOOLTIP_STYLE = {
-  backgroundColor: '#0C111C',
-  border: '1px solid #2C3A52',
-  borderRadius: '6px',
+  backgroundColor: '#0A0A0A',
+  border: '1px solid #333333',
+  borderRadius: '4px',
   fontSize: '12px',
-  color: '#F1F5F9',
+  color: '#FFFFFF',
   fontFamily: '"JetBrains Mono", monospace',
-  boxShadow: '0 8px 24px rgba(0, 0, 0, 0.55)',
+  boxShadow: '0 8px 24px rgba(0, 0, 0, 0.75)',
 };

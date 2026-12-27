@@ -19,7 +19,7 @@ import type { GearsResponse } from '../types';
 export function GearsView() {
   const { data, loading, error } = useApi<GearsResponse>('/api/gears');
 
-  if (loading) return <div className="text-xs font-mono-num text-[#64748B] p-4">LOADING GEARBOX DATA…</div>;
+  if (loading) return <div className="text-xs font-mono-num text-[#8C8C8C] p-4">LOADING GEARBOX DATA…</div>;
   if (error || !data) return <div className="text-xs text-[#E10600] p-4">Error: {error}</div>;
 
   const { kpis, gears, timeline } = data;
@@ -58,22 +58,22 @@ export function GearsView() {
         <strong>Neutral Excluded &amp; Sampling Note:</strong> Gear <code>0</code> ({kpis.zero_gear_samples.toLocaleString()} stationary/pre-race samples) is separated from numbered gears 1–8. Due to asynchronous telemetry sampling, <strong>sample counts do not equal exact time spent in a gear.</strong>
       </NoteBanner>
 
-      <div className="bg-[#0B101A] border border-[#1E2736] rounded-md p-3">
-        <div className="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8] mb-2">
+      <div className="bg-[#0A0A0A] border border-[#242424] rounded-md p-3">
+        <div className="text-[11px] font-semibold uppercase tracking-wider text-[#A8A8A8] mb-2">
           Numbered Gear Sample Distribution (G1–G8)
         </div>
         <div className="h-[225px]">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={gears} margin={{ top: 6, right: 12, left: -12, bottom: 2 }}>
-              <CartesianGrid stroke="#1A2332" strokeDasharray="3 3" vertical={false} />
+              <CartesianGrid stroke="#1F1F1F" strokeDasharray="3 3" vertical={false} />
               <XAxis
                 dataKey="label"
-                tick={{ fill: '#F1F5F9', fontSize: 11, fontFamily: 'JetBrains Mono', fontWeight: 600 }}
-                axisLine={{ stroke: '#222E42' }}
+                tick={{ fill: '#FFFFFF', fontSize: 11, fontFamily: 'JetBrains Mono', fontWeight: 600 }}
+                axisLine={{ stroke: '#333333' }}
                 tickLine={false}
               />
               <YAxis
-                tick={{ fill: '#7D8DA6', fontSize: 10, fontFamily: 'JetBrains Mono' }}
+                tick={{ fill: '#969696', fontSize: 10, fontFamily: 'JetBrains Mono' }}
                 axisLine={false}
                 tickLine={false}
               />
@@ -98,22 +98,22 @@ export function GearsView() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-        <div className="bg-[#0B101A] border border-[#1E2736] rounded-md p-3">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8] mb-2">
+        <div className="bg-[#0A0A0A] border border-[#242424] rounded-md p-3">
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#A8A8A8] mb-2">
             Average &amp; Peak Speed per Gear (km/h)
           </div>
           <div className="h-[195px]">
             <ResponsiveContainer width="100%" height="100%">
               <ComposedChart data={gears} margin={{ top: 6, right: 10, left: -14, bottom: 2 }}>
-                <CartesianGrid stroke="#1A2332" strokeDasharray="3 3" vertical={false} />
+                <CartesianGrid stroke="#1F1F1F" strokeDasharray="3 3" vertical={false} />
                 <XAxis
                   dataKey="label"
-                  tick={{ fill: '#CBD5E1', fontSize: 10, fontFamily: 'JetBrains Mono' }}
-                  axisLine={{ stroke: '#222E42' }}
+                  tick={{ fill: '#D9D9D9', fontSize: 10, fontFamily: 'JetBrains Mono' }}
+                  axisLine={{ stroke: '#333333' }}
                   tickLine={false}
                 />
                 <YAxis
-                  tick={{ fill: '#7D8DA6', fontSize: 10, fontFamily: 'JetBrains Mono' }}
+                  tick={{ fill: '#969696', fontSize: 10, fontFamily: 'JetBrains Mono' }}
                   axisLine={false}
                   tickLine={false}
                 />
@@ -132,25 +132,25 @@ export function GearsView() {
           </div>
         </div>
 
-        <div className="bg-[#0B101A] border border-[#1E2736] rounded-md p-3">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8] mb-2">
+        <div className="bg-[#0A0A0A] border border-[#242424] rounded-md p-3">
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#A8A8A8] mb-2">
             Mean Active Gear Timeline (30s bins)
           </div>
           <div className="h-[195px]">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={timeline} margin={{ top: 6, right: 10, left: -18, bottom: 2 }}>
-                <CartesianGrid stroke="#1A2332" strokeDasharray="3 3" vertical={false} />
+                <CartesianGrid stroke="#1F1F1F" strokeDasharray="3 3" vertical={false} />
                 <XAxis
                   dataKey="ts"
                   minTickGap={45}
-                  tick={{ fill: '#7D8DA6', fontSize: 10, fontFamily: 'JetBrains Mono' }}
-                  axisLine={{ stroke: '#222E42' }}
+                  tick={{ fill: '#969696', fontSize: 10, fontFamily: 'JetBrains Mono' }}
+                  axisLine={{ stroke: '#333333' }}
                   tickLine={false}
                 />
                 <YAxis
                   domain={[1, 8]}
                   ticks={[1, 2, 3, 4, 5, 6, 7, 8]}
-                  tick={{ fill: '#7D8DA6', fontSize: 10, fontFamily: 'JetBrains Mono' }}
+                  tick={{ fill: '#969696', fontSize: 10, fontFamily: 'JetBrains Mono' }}
                   axisLine={false}
                   tickLine={false}
                 />

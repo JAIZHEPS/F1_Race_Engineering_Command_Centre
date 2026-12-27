@@ -25,7 +25,7 @@ export function SpeedView() {
     `/api/telemetry?scope=${scope}&resample=${resample}`,
   );
 
-  if (loading) return <div className="text-xs font-mono-num text-[#64748B] p-4">LOADING TELEMETRY…</div>;
+  if (loading) return <div className="text-xs font-mono-num text-[#8C8C8C] p-4">LOADING TELEMETRY…</div>;
   if (error || !data) return <div className="text-xs text-[#E10600] p-4">Error: {error}</div>;
 
   const { kpis, timeline, speed_histogram, speed_vs_rpm } = data;
@@ -33,12 +33,12 @@ export function SpeedView() {
   return (
     <div className="space-y-3.5">
       {/* Scope Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0B101A] border border-[#1E2736] rounded-md px-3 py-2">
-        <div className="flex items-center gap-1 bg-[#121927] border border-[#243146] rounded p-0.5 text-[10.5px] font-semibold">
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0A0A0A]/85 border border-[#242424] rounded-md px-3 py-2">
+        <div className="flex items-center gap-1 bg-[#141414] border border-[#333333] rounded p-0.5 text-[10.5px] font-semibold">
           <button
             onClick={() => setScope('full')}
             className={`px-2.5 py-1 rounded cursor-pointer ${
-              scope === 'full' ? 'bg-[#3671C6] text-white' : 'text-[#8B9BB4] hover:text-white'
+              scope === 'full' ? 'bg-[#3671C6] text-white' : 'text-[#A8A8A8] hover:text-white'
             }`}
           >
             FULL SESSION
@@ -46,7 +46,7 @@ export function SpeedView() {
           <button
             onClick={() => setScope('moving')}
             className={`px-2.5 py-1 rounded cursor-pointer ${
-              scope === 'moving' ? 'bg-[#3671C6] text-white' : 'text-[#8B9BB4] hover:text-white'
+              scope === 'moving' ? 'bg-[#3671C6] text-white' : 'text-[#A8A8A8] hover:text-white'
             }`}
           >
             MOVING ONLY (&gt;0 km/h)
@@ -54,7 +54,7 @@ export function SpeedView() {
         </div>
 
         <div className="flex items-center gap-2 text-[11px]">
-          <span className="text-[#64748B] font-semibold uppercase tracking-wider text-[10px]">
+          <span className="text-[#8C8C8C] font-semibold uppercase tracking-wider text-[10px]">
             Window
           </span>
           {['5s', '10s', '15s', '30s', '60s'].map((w) => (
@@ -64,7 +64,7 @@ export function SpeedView() {
               className={`font-mono-num px-2 py-0.5 rounded border text-[10.5px] cursor-pointer ${
                 resample === w
                   ? 'border-[#E10600] bg-[#E10600]/20 text-white'
-                  : 'border-[#243146] bg-[#121927] text-[#8B9BB4] hover:text-white'
+                  : 'border-[#333333] bg-[#141414] text-[#A8A8A8] hover:text-white'
               }`}
             >
               {w}
@@ -104,12 +104,12 @@ export function SpeedView() {
       </div>
 
       {/* Speed Trace */}
-      <div className="bg-[#0B101A] border border-[#1E2736] rounded-md p-3">
+      <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-3">
         <div className="flex items-center justify-between mb-2">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8]">
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#A8A8A8]">
             VER #1 Speed Trace ({resample} aggregated)
           </span>
-          <div className="flex items-center gap-3 text-[10px] font-mono-num text-[#8B9BB4]">
+          <div className="flex items-center gap-3 text-[10px] font-mono-num text-[#A8A8A8]">
             <span className="flex items-center gap-1">
               <span className="w-2.5 h-0.5 bg-[#E10600]" /> Mean
             </span>
@@ -121,17 +121,17 @@ export function SpeedView() {
         <div className="h-[240px]">
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart data={timeline} margin={{ top: 6, right: 12, left: -14, bottom: 2 }}>
-              <CartesianGrid stroke="#1A2332" strokeDasharray="3 3" vertical={false} />
+              <CartesianGrid stroke="#1F1F1F" strokeDasharray="3 3" vertical={false} />
               <XAxis
                 dataKey="ts"
                 minTickGap={45}
-                tick={{ fill: '#7D8DA6', fontSize: 10, fontFamily: 'JetBrains Mono' }}
-                axisLine={{ stroke: '#222E42' }}
+                tick={{ fill: '#969696', fontSize: 10, fontFamily: 'JetBrains Mono' }}
+                axisLine={{ stroke: '#333333' }}
                 tickLine={false}
               />
               <YAxis
                 domain={[0, 350]}
-                tick={{ fill: '#7D8DA6', fontSize: 10, fontFamily: 'JetBrains Mono' }}
+                tick={{ fill: '#969696', fontSize: 10, fontFamily: 'JetBrains Mono' }}
                 axisLine={false}
                 tickLine={false}
               />
@@ -160,22 +160,22 @@ export function SpeedView() {
 
       {/* Histogram + Speed vs RPM */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-        <div className="bg-[#0B101A] border border-[#1E2736] rounded-md p-3">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8] mb-2">
+        <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-3">
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#A8A8A8] mb-2">
             Speed Distribution (20 km/h bins)
           </div>
           <div className="h-[200px]">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={speed_histogram} margin={{ top: 6, right: 8, left: -14, bottom: 2 }}>
-                <CartesianGrid stroke="#1A2332" strokeDasharray="3 3" vertical={false} />
+                <CartesianGrid stroke="#1F1F1F" strokeDasharray="3 3" vertical={false} />
                 <XAxis
                   dataKey="mid"
-                  tick={{ fill: '#7D8DA6', fontSize: 10, fontFamily: 'JetBrains Mono' }}
-                  axisLine={{ stroke: '#222E42' }}
+                  tick={{ fill: '#969696', fontSize: 10, fontFamily: 'JetBrains Mono' }}
+                  axisLine={{ stroke: '#333333' }}
                   tickLine={false}
                 />
                 <YAxis
-                  tick={{ fill: '#7D8DA6', fontSize: 10, fontFamily: 'JetBrains Mono' }}
+                  tick={{ fill: '#969696', fontSize: 10, fontFamily: 'JetBrains Mono' }}
                   axisLine={false}
                   tickLine={false}
                 />
@@ -186,27 +186,27 @@ export function SpeedView() {
           </div>
         </div>
 
-        <div className="bg-[#0B101A] border border-[#1E2736] rounded-md p-3">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8] mb-2">
+        <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-3">
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#A8A8A8] mb-2">
             Mean Speed vs Mean Engine RPM
           </div>
           <div className="h-[200px]">
             <ResponsiveContainer width="100%" height="100%">
               <ScatterChart margin={{ top: 6, right: 12, left: -14, bottom: 2 }}>
-                <CartesianGrid stroke="#1A2332" strokeDasharray="3 3" />
+                <CartesianGrid stroke="#1F1F1F" strokeDasharray="3 3" />
                 <XAxis
                   type="number"
                   dataKey="rpm"
                   name="RPM"
-                  tick={{ fill: '#7D8DA6', fontSize: 10, fontFamily: 'JetBrains Mono' }}
-                  axisLine={{ stroke: '#222E42' }}
+                  tick={{ fill: '#969696', fontSize: 10, fontFamily: 'JetBrains Mono' }}
+                  axisLine={{ stroke: '#333333' }}
                   tickLine={false}
                 />
                 <YAxis
                   type="number"
                   dataKey="speed"
                   name="km/h"
-                  tick={{ fill: '#7D8DA6', fontSize: 10, fontFamily: 'JetBrains Mono' }}
+                  tick={{ fill: '#969696', fontSize: 10, fontFamily: 'JetBrains Mono' }}
                   axisLine={false}
                   tickLine={false}
                 />

@@ -48,7 +48,7 @@ const MODULE_ACCENTS: Record<ModuleId, string> = {
   tires: '#E5E7EB',
   strategy: '#E10600',
   compare: '#00D4FF',
-  about: '#7F7F99',
+  about: '#737373',
 };
 
 const TOP_NAV_LINKS: { id: ModuleId; label: string }[] = [
@@ -112,7 +112,6 @@ function renderModule(id: ModuleId, onNavigate: (next: ModuleId) => void) {
 
 export function App() {
   const { data: overview } = useApi<OverviewResponse>('/api/overview');
-  // Open on full-width official F1-style front page showcasing the drivers hero photo
   const [layout, setLayout] = useState<LayoutMode>('single');
   const [primaryModule, setPrimaryModule] = useState<ModuleId>('overview');
   const [dualModules, setDualModules] = useState<[ModuleId, ModuleId]>(['speed', 'strategy']);
@@ -152,21 +151,20 @@ export function App() {
   const isEditorialHome = layout === 'single' && primaryModule === 'overview';
 
   return (
-    <div className="h-screen w-screen flex flex-col overflow-hidden bg-[#15151E] text-white">
+    <div className="h-screen w-screen flex flex-col overflow-hidden bg-black text-white">
       {/* OFFICIAL FORMULA1.COM RED PRIMARY NAVIGATION BAR */}
-      <header className="h-14 shrink-0 bg-[#E10600] text-white flex items-center justify-between px-4 sm:px-6 shadow-md z-20">
+      <header className="h-14 shrink-0 bg-[#E10600] text-white flex items-center justify-between px-4 sm:px-6 z-20">
         <div className="flex items-center gap-6 min-w-0">
-          {/* Stylized F1 Brand Mark */}
           <button
             onClick={() => {
               setLayout('single');
               setPrimaryModule('overview');
               setMaximizedSlot(null);
             }}
-            className="flex items-center gap-2.5 shrink-0 cursor-pointer group"
+            className="flex items-center gap-2.5 shrink-0 cursor-pointer"
             title="Return to Home"
           >
-            <span className="font-f1-wide italic font-black text-[28px] tracking-[-0.06em] leading-none text-white drop-shadow-sm">
+            <span className="font-f1-wide italic font-black text-[28px] tracking-[-0.06em] leading-none text-white">
               F1
             </span>
             <span className="hidden sm:block h-6 w-[1.5px] bg-white/40" />
@@ -180,7 +178,6 @@ export function App() {
             </span>
           </button>
 
-          {/* Horizontal Bold Uppercase Navigation Links */}
           <nav className="hidden xl:flex items-center gap-1 overflow-x-auto">
             {TOP_NAV_LINKS.map((link) => {
               const isActive = activeNavId === link.id;
@@ -190,8 +187,8 @@ export function App() {
                   onClick={() => handleNavClick(link.id)}
                   className={`px-2.5 py-1.5 text-[12.5px] font-bold uppercase tracking-wide whitespace-nowrap transition-colors cursor-pointer border-b-2 ${
                     isActive
-                      ? 'border-white text-white bg-black/15 rounded-t'
-                      : 'border-transparent text-white/90 hover:text-white hover:bg-black/10 rounded'
+                      ? 'border-white text-white bg-black/20'
+                      : 'border-transparent text-white/90 hover:text-white hover:bg-black/10'
                   }`}
                 >
                   {link.label}
@@ -201,29 +198,27 @@ export function App() {
           </nav>
         </div>
 
-        {/* Right: Quick Session Pill */}
         <div className="hidden md:flex items-center gap-2 shrink-0">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-black/25 font-mono-num text-[10.5px] font-bold tracking-wider">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-black/30 font-mono-num text-[10.5px] font-bold tracking-wider">
             <Radio className="w-3.5 h-3.5 text-[#00E676] pulse-dot" />
             BAHRAIN 2024
           </span>
         </div>
       </header>
 
-      {/* SECONDARY CHARCOAL TELEMETRY & MULTI-FRAME WALL SWITCHER BAR */}
-      <div className="h-10 shrink-0 bg-[#12121A] border-b border-[#2B2B3C] px-4 sm:px-6 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-3 font-mono-num text-[10.5px] text-[#B6B6C9] overflow-hidden">
+      {/* SECONDARY PITCH-BLACK SESSION & MULTI-FRAME SWITCHER BAR */}
+      <div className="h-10 shrink-0 bg-[#080808] border-b border-[#242424] px-4 sm:px-6 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3 font-mono-num text-[10.5px] text-[#A8A8A8] overflow-hidden">
           <span className="font-display font-black uppercase text-white tracking-wider truncate">
             Bahrain International Circuit
           </span>
-          <span className="hidden sm:inline text-[#4A4A63]">|</span>
-          <span className="hidden sm:inline text-[#00D4FF] font-bold">SESSION 9472</span>
-          <span className="hidden md:inline text-[#4A4A63]">|</span>
+          <span className="hidden sm:inline text-[#3D3D3D]">|</span>
+          <span className="hidden sm:inline text-white font-bold">SESSION 9472</span>
+          <span className="hidden md:inline text-[#3D3D3D]">|</span>
           <span className="hidden md:inline">RACE · 57 LAPS</span>
         </div>
 
-        {/* Multi-Frame Wall Mode Controls */}
-        <div className="flex items-center gap-1 bg-[#1E1E2B] border border-[#333346] rounded-md p-0.5 shrink-0">
+        <div className="flex items-center gap-0.5 bg-[#111111] border border-[#2A2A2A] p-0.5 shrink-0">
           {(
             [
               ['single', 'Single', Square],
@@ -238,10 +233,10 @@ export function App() {
                 setLayout(mode);
                 setMaximizedSlot(null);
               }}
-              className={`flex items-center gap-1.5 px-2.5 py-1 rounded text-[11px] font-display font-bold uppercase tracking-wide transition-colors cursor-pointer ${
+              className={`flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-display font-bold uppercase tracking-wide transition-colors cursor-pointer ${
                 layout === mode
                   ? 'bg-[#E10600] text-white'
-                  : 'text-[#B6B6C9] hover:text-white hover:bg-[#2A2A3D]'
+                  : 'text-[#A8A8A8] hover:text-white hover:bg-[#1F1F1F]'
               }`}
               title={`Switch to ${label} frame layout`}
             >
@@ -252,8 +247,8 @@ export function App() {
         </div>
       </div>
 
-      {/* MOBILE / TABLET SECONDARY ICON NAV (shown below xl) */}
-      <div className="xl:hidden shrink-0 bg-[#181823] border-b border-[#2B2B3C] px-2 py-1.5 flex items-center gap-1 overflow-x-auto">
+      {/* MOBILE / TABLET SECONDARY ICON NAV */}
+      <div className="xl:hidden shrink-0 bg-[#0A0A0A] border-b border-[#242424] px-2 py-1.5 flex items-center gap-1 overflow-x-auto">
         {MODULES.map((m) => {
           const Icon = MODULE_ICONS[m.id];
           const isActive = activeNavId === m.id;
@@ -261,8 +256,8 @@ export function App() {
             <button
               key={m.id}
               onClick={() => handleNavClick(m.id)}
-              className={`flex items-center gap-1.5 px-2.5 py-1 rounded text-[11px] font-bold uppercase whitespace-nowrap shrink-0 cursor-pointer ${
-                isActive ? 'bg-[#E10600] text-white' : 'text-[#B6B6C9] hover:text-white hover:bg-[#252536]'
+              className={`flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-bold uppercase whitespace-nowrap shrink-0 cursor-pointer ${
+                isActive ? 'bg-[#E10600] text-white' : 'text-[#A8A8A8] hover:text-white hover:bg-[#1A1A1A]'
               }`}
             >
               <Icon className="w-3.5 h-3.5" />
@@ -395,13 +390,13 @@ export function App() {
         )}
       </main>
 
-      {/* BOTTOM OFFICIAL-STYLE TICKER BAR */}
-      <footer className="h-7 shrink-0 bg-[#0E0E15] border-t border-[#2B2B3C] flex items-center overflow-hidden">
+      {/* BOTTOM TICKER BAR */}
+      <footer className="h-7 shrink-0 bg-black border-t border-[#242424] flex items-center overflow-hidden">
         <div className="px-3 h-full flex items-center bg-[#E10600] text-white font-display font-black text-[10.5px] uppercase tracking-[0.14em] shrink-0">
           LIVE FEED
         </div>
         <div className="flex-1 overflow-hidden">
-          <div className="ticker-track font-mono-num text-[10.5px] text-[#D4D4E4]">
+          <div className="ticker-track font-mono-num text-[10.5px] text-[#CFCFCF]">
             {[...tickerItems, ...tickerItems].map((item, i) => (
               <span key={i} className="inline-flex items-center gap-4 px-5 whitespace-nowrap">
                 <span>{item}</span>

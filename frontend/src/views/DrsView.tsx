@@ -20,7 +20,7 @@ export function DrsView() {
   const { data, loading, error } = useApi<DrsResponse>('/api/drs');
   const [logScale, setLogScale] = useState(true);
 
-  if (loading) return <div className="text-xs font-mono-num text-[#64748B] p-4">LOADING DRS CODES…</div>;
+  if (loading) return <div className="text-xs font-mono-num text-[#8C8C8C] p-4">LOADING DRS CODES…</div>;
   if (error || !data) return <div className="text-xs text-[#E10600] p-4">Error: {error}</div>;
 
   const { categories, raw_codes, events } = data;
@@ -62,12 +62,12 @@ export function DrsView() {
       </NoteBanner>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-        <div className="bg-[#0B101A] border border-[#1E2736] rounded-md p-3">
+        <div className="bg-[#0A0A0A] border border-[#242424] rounded-md p-3">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8]">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#A8A8A8]">
               Classified DRS States
             </span>
-            <label className="flex items-center gap-1.5 text-[10px] text-[#94A3B8] cursor-pointer">
+            <label className="flex items-center gap-1.5 text-[10px] text-[#A8A8A8] cursor-pointer">
               <input
                 type="checkbox"
                 checked={logScale}
@@ -80,18 +80,18 @@ export function DrsView() {
           <div className="h-[220px]">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={categories} margin={{ top: 6, right: 8, left: -10, bottom: 2 }}>
-                <CartesianGrid stroke="#1A2332" strokeDasharray="3 3" vertical={false} />
+                <CartesianGrid stroke="#1F1F1F" strokeDasharray="3 3" vertical={false} />
                 <XAxis
                   dataKey="short"
-                  tick={{ fill: '#F1F5F9', fontSize: 10.5, fontFamily: 'JetBrains Mono' }}
-                  axisLine={{ stroke: '#222E42' }}
+                  tick={{ fill: '#FFFFFF', fontSize: 10.5, fontFamily: 'JetBrains Mono' }}
+                  axisLine={{ stroke: '#333333' }}
                   tickLine={false}
                 />
                 <YAxis
                   scale={logScale ? 'log' : 'linear'}
                   domain={logScale ? [1, 'auto'] : [0, 'auto']}
                   allowDataOverflow
-                  tick={{ fill: '#7D8DA6', fontSize: 10, fontFamily: 'JetBrains Mono' }}
+                  tick={{ fill: '#969696', fontSize: 10, fontFamily: 'JetBrains Mono' }}
                   axisLine={false}
                   tickLine={false}
                 />
@@ -106,20 +106,20 @@ export function DrsView() {
           </div>
         </div>
 
-        <div className="bg-[#0B101A] border border-[#1E2736] rounded-md p-3">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8] mb-2">
+        <div className="bg-[#0A0A0A] border border-[#242424] rounded-md p-3">
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#A8A8A8] mb-2">
             Speed at Non-OFF DRS Samples (code ≥ 2)
           </div>
           <div className="h-[220px]">
             <ResponsiveContainer width="100%" height="100%">
               <ScatterChart margin={{ top: 6, right: 10, left: -14, bottom: 2 }}>
-                <CartesianGrid stroke="#1A2332" strokeDasharray="3 3" />
+                <CartesianGrid stroke="#1F1F1F" strokeDasharray="3 3" />
                 <XAxis
                   type="number"
                   dataKey="minute_idx"
                   name="Event #"
-                  tick={{ fill: '#7D8DA6', fontSize: 10, fontFamily: 'JetBrains Mono' }}
-                  axisLine={{ stroke: '#222E42' }}
+                  tick={{ fill: '#969696', fontSize: 10, fontFamily: 'JetBrains Mono' }}
+                  axisLine={{ stroke: '#333333' }}
                   tickLine={false}
                 />
                 <YAxis
@@ -127,7 +127,7 @@ export function DrsView() {
                   dataKey="speed"
                   name="km/h"
                   domain={[0, 340]}
-                  tick={{ fill: '#7D8DA6', fontSize: 10, fontFamily: 'JetBrains Mono' }}
+                  tick={{ fill: '#969696', fontSize: 10, fontFamily: 'JetBrains Mono' }}
                   axisLine={false}
                   tickLine={false}
                 />
@@ -146,10 +146,10 @@ export function DrsView() {
         </div>
       </div>
 
-      <div className="bg-[#0B101A] border border-[#1E2736] rounded-md overflow-hidden">
+      <div className="bg-[#0A0A0A] border border-[#242424] rounded-md overflow-hidden">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="bg-[#0E1420] border-b border-[#1E2736] text-[10px] font-semibold uppercase tracking-wider text-[#6D7E98]">
+            <tr className="bg-[#111111] border-b border-[#242424] text-[10px] font-semibold uppercase tracking-wider text-[#8C8C8C]">
               <th className="px-3 py-2">Raw Code</th>
               <th className="px-3 py-2">Classification</th>
               <th className="px-3 py-2 text-right">Samples</th>
@@ -157,18 +157,18 @@ export function DrsView() {
               <th className="px-3 py-2 text-right">Avg Speed</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#151D2B] font-mono-num text-[11px]">
+          <tbody className="divide-y divide-[#1C1C1C] font-mono-num text-[11px]">
             {raw_codes.map((r) => (
-              <tr key={r.code} className="hover:bg-[#121927]">
+              <tr key={r.code} className="hover:bg-[#141414]">
                 <td className="px-3 py-1.5 font-bold text-white">{r.code}</td>
                 <td className="px-3 py-1.5 font-sans">
                   <span className="inline-flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full" style={{ backgroundColor: r.color }} />
-                    <span className="text-[#CBD5E1]">{r.category}</span>
+                    <span className="text-[#D9D9D9]">{r.category}</span>
                   </span>
                 </td>
-                <td className="px-3 py-1.5 text-right text-[#F1F5F9]">{r.samples.toLocaleString()}</td>
-                <td className="px-3 py-1.5 text-right text-[#8B9BB4]">{r.pct.toFixed(4)}%</td>
+                <td className="px-3 py-1.5 text-right text-[#FFFFFF]">{r.samples.toLocaleString()}</td>
+                <td className="px-3 py-1.5 text-right text-[#A8A8A8]">{r.pct.toFixed(4)}%</td>
                 <td className="px-3 py-1.5 text-right text-[#00D4FF]">{r.avg_speed.toFixed(1)} km/h</td>
               </tr>
             ))}

@@ -33,7 +33,7 @@ export function CompareView() {
     }
   };
 
-  if (loading && !data) return <div className="text-xs font-mono-num text-[#64748B] p-4">LOADING COMPARISON…</div>;
+  if (loading && !data) return <div className="text-xs font-mono-num text-[#8C8C8C] p-4">LOADING COMPARISON…</div>;
   if (error || !data) return <div className="text-xs text-[#E10600] p-4">Error: {error}</div>;
 
   const { summary, traces, ver_telemetry } = data;
@@ -61,12 +61,12 @@ export function CompareView() {
   return (
     <div className="space-y-3.5">
       {/* Driver Chip Selector */}
-      <div className="bg-[#0B101A] border border-[#1E2736] rounded-md p-2.5">
+      <div className="bg-[#0A0A0A] border border-[#242424] rounded-md p-2.5">
         <div className="flex items-center justify-between mb-2">
-          <span className="text-[10px] font-semibold uppercase tracking-wider text-[#6D7E98]">
+          <span className="text-[10px] font-semibold uppercase tracking-wider text-[#8C8C8C]">
             Select 2–5 Drivers to Compare
           </span>
-          <label className="flex items-center gap-1.5 text-[10px] text-[#94A3B8] cursor-pointer">
+          <label className="flex items-center gap-1.5 text-[10px] text-[#A8A8A8] cursor-pointer">
             <input
               type="checkbox"
               checked={clipOutliers}
@@ -85,8 +85,8 @@ export function CompareView() {
                 onClick={() => toggleDriver(d.driver_number)}
                 className={`flex items-center gap-1.5 px-2 py-1 rounded text-[10.5px] font-mono-num font-bold border transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#182236] text-white border-[#00D4FF]'
-                    : 'bg-[#0F1520] text-[#7D8DA6] border-[#1E2736] hover:text-white'
+                    ? 'bg-[#1F1F1F] text-white border-[#00D4FF]'
+                    : 'bg-[#111111] text-[#969696] border-[#242424] hover:text-white'
                 }`}
               >
                 <span
@@ -101,11 +101,11 @@ export function CompareView() {
       </div>
 
       {/* Head-to-Head Summary Table */}
-      <div className="bg-[#0B101A] border border-[#1E2736] rounded-md overflow-hidden">
+      <div className="bg-[#0A0A0A] border border-[#242424] rounded-md overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-[#0E1420] border-b border-[#1E2736] text-[9.5px] font-semibold uppercase tracking-wider text-[#6D7E98]">
+              <tr className="bg-[#111111] border-b border-[#242424] text-[9.5px] font-semibold uppercase tracking-wider text-[#8C8C8C]">
                 <th className="px-3 py-2">Driver</th>
                 <th className="px-3 py-2 text-right">Avg Lap</th>
                 <th className="px-3 py-2 text-right">Gap</th>
@@ -115,18 +115,18 @@ export function CompareView() {
                 <th className="px-3 py-2 text-right">ST Max</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#151D2B] font-mono-num text-[11px]">
+            <tbody className="divide-y divide-[#1C1C1C] font-mono-num text-[11px]">
               {summary.map((s) => (
-                <tr key={s.driver_number} className="hover:bg-[#121927]">
+                <tr key={s.driver_number} className="hover:bg-[#141414]">
                   <td className="px-3 py-1.5 font-sans">
                     <span className="inline-flex items-center gap-2">
                       <span className="w-1 h-4 rounded-sm" style={{ backgroundColor: s.team_color }} />
                       <span className="font-display font-bold text-white">{s.driver_code}</span>
-                      <span className="text-[10px] text-[#64748B] hidden sm:inline">{s.team}</span>
+                      <span className="text-[10px] text-[#8C8C8C] hidden sm:inline">{s.team}</span>
                     </span>
                   </td>
                   <td className="px-3 py-1.5 text-right text-white">{s.average_lap.toFixed(3)}</td>
-                  <td className={`px-3 py-1.5 text-right ${s.gap_to_best === 0 ? 'text-[#00E676]' : 'text-[#8B9BB4]'}`}>
+                  <td className={`px-3 py-1.5 text-right ${s.gap_to_best === 0 ? 'text-[#00E676]' : 'text-[#A8A8A8]'}`}>
                     {s.gap_to_best === 0 ? 'REF' : `+${s.gap_to_best.toFixed(3)}`}
                   </td>
                   <td className="px-3 py-1.5 text-right text-[#C084FC]">{s.fastest_lap.toFixed(3)}</td>
@@ -141,16 +141,16 @@ export function CompareView() {
       </div>
 
       {/* Lap Trace */}
-      <div className="bg-[#0B101A] border border-[#1E2736] rounded-md p-3">
-        <div className="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8] mb-2">
+      <div className="bg-[#0A0A0A] border border-[#242424] rounded-md p-3">
+        <div className="text-[11px] font-semibold uppercase tracking-wider text-[#A8A8A8] mb-2">
           Lap-by-Lap Pace Progression
         </div>
         <div className="h-[225px]">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={traces} margin={{ top: 4, right: 12, left: -12, bottom: 2 }}>
-              <CartesianGrid stroke="#1A2332" strokeDasharray="3 3" vertical={false} />
-              <XAxis dataKey="lap" tick={{ fill: '#7D8DA6', fontSize: 10, fontFamily: 'JetBrains Mono' }} axisLine={{ stroke: '#222E42' }} tickLine={false} />
-              <YAxis domain={['auto', 'auto']} tick={{ fill: '#7D8DA6', fontSize: 10, fontFamily: 'JetBrains Mono' }} axisLine={false} tickLine={false} />
+              <CartesianGrid stroke="#1F1F1F" strokeDasharray="3 3" vertical={false} />
+              <XAxis dataKey="lap" tick={{ fill: '#969696', fontSize: 10, fontFamily: 'JetBrains Mono' }} axisLine={{ stroke: '#333333' }} tickLine={false} />
+              <YAxis domain={['auto', 'auto']} tick={{ fill: '#969696', fontSize: 10, fontFamily: 'JetBrains Mono' }} axisLine={false} tickLine={false} />
               <Tooltip contentStyle={TOOLTIP_STYLE} />
               {summary.map((s) => (
                 <Line
@@ -170,16 +170,16 @@ export function CompareView() {
 
       {/* Sector & Speed Trap Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-        <div className="bg-[#0B101A] border border-[#1E2736] rounded-md p-3">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8] mb-2">
+        <div className="bg-[#0A0A0A] border border-[#242424] rounded-md p-3">
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#A8A8A8] mb-2">
             Sector Time Comparison (s)
           </div>
           <div className="h-[195px]">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={sectorData} margin={{ top: 4, right: 10, left: -12, bottom: 2 }}>
-                <CartesianGrid stroke="#1A2332" strokeDasharray="3 3" vertical={false} />
-                <XAxis dataKey="sector" tick={{ fill: '#F1F5F9', fontSize: 10.5, fontFamily: 'JetBrains Mono' }} axisLine={{ stroke: '#222E42' }} tickLine={false} />
-                <YAxis domain={['auto', 'auto']} tick={{ fill: '#7D8DA6', fontSize: 10, fontFamily: 'JetBrains Mono' }} axisLine={false} tickLine={false} />
+                <CartesianGrid stroke="#1F1F1F" strokeDasharray="3 3" vertical={false} />
+                <XAxis dataKey="sector" tick={{ fill: '#FFFFFF', fontSize: 10.5, fontFamily: 'JetBrains Mono' }} axisLine={{ stroke: '#333333' }} tickLine={false} />
+                <YAxis domain={['auto', 'auto']} tick={{ fill: '#969696', fontSize: 10, fontFamily: 'JetBrains Mono' }} axisLine={false} tickLine={false} />
                 <Tooltip contentStyle={TOOLTIP_STYLE} />
                 {summary.map((s) => (
                   <Bar key={s.driver_code} dataKey={s.driver_code} fill={s.team_color} radius={[2, 2, 0, 0]} />
@@ -189,16 +189,16 @@ export function CompareView() {
           </div>
         </div>
 
-        <div className="bg-[#0B101A] border border-[#1E2736] rounded-md p-3">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8] mb-2">
+        <div className="bg-[#0A0A0A] border border-[#242424] rounded-md p-3">
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#A8A8A8] mb-2">
             Lap-Record Speed Traps (km/h)
           </div>
           <div className="h-[195px]">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={trapData} margin={{ top: 4, right: 10, left: -12, bottom: 2 }}>
-                <CartesianGrid stroke="#1A2332" strokeDasharray="3 3" vertical={false} />
-                <XAxis dataKey="metric" tick={{ fill: '#F1F5F9', fontSize: 10.5, fontFamily: 'JetBrains Mono' }} axisLine={{ stroke: '#222E42' }} tickLine={false} />
-                <YAxis domain={[180, 'auto']} tick={{ fill: '#7D8DA6', fontSize: 10, fontFamily: 'JetBrains Mono' }} axisLine={false} tickLine={false} />
+                <CartesianGrid stroke="#1F1F1F" strokeDasharray="3 3" vertical={false} />
+                <XAxis dataKey="metric" tick={{ fill: '#FFFFFF', fontSize: 10.5, fontFamily: 'JetBrains Mono' }} axisLine={{ stroke: '#333333' }} tickLine={false} />
+                <YAxis domain={[180, 'auto']} tick={{ fill: '#969696', fontSize: 10, fontFamily: 'JetBrains Mono' }} axisLine={false} tickLine={false} />
                 <Tooltip contentStyle={TOOLTIP_STYLE} />
                 {summary.map((s) => (
                   <Bar key={s.driver_code} dataKey={s.driver_code} fill={s.team_color} radius={[2, 2, 0, 0]} />
