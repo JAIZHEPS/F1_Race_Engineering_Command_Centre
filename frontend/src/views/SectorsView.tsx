@@ -25,8 +25,8 @@ export function SectorsView() {
   const activeRows = tab === 'stack' ? drivers : [...drivers].sort((a, b) => a[tab] - b[tab]);
 
   return (
-    <div className="space-y-3.5">
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+    <div className="space-y-6">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <KpiTile
           label="Sector 1 Leader"
           value={`${bests.s1.driver_code} · ${bests.s1.time.toFixed(3)}s`}
@@ -57,7 +57,7 @@ export function SectorsView() {
         />
       </div>
 
-      <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-3">
+      <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-5">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div className="flex items-center gap-1 bg-[#141414] border border-[#333333] rounded p-0.5 text-[10.5px] font-semibold">
             {(
@@ -134,23 +134,23 @@ export function SectorsView() {
             <tbody className="divide-y divide-[#1C1C1C] font-mono-num text-[11px]">
               {drivers.map((d) => (
                 <tr key={d.driver_number} className="hover:bg-[#141414]">
-                  <td className="px-2.5 py-1.5 text-[#A8A8A8] font-bold">{d.rank}</td>
-                  <td className="px-2.5 py-1.5 font-sans">
+                  <td className="px-2.5 py-2.5 text-[#A8A8A8] font-bold">{d.rank}</td>
+                  <td className="px-2.5 py-2.5 font-sans">
                     <span className="inline-flex items-center gap-2">
                       <span className="w-1 h-3.5 rounded-sm" style={{ backgroundColor: d.team_color }} />
                       <span className="font-display font-bold text-white">{d.driver_code}</span>
                     </span>
                   </td>
-                  <td className={`px-2.5 py-1.5 text-right ${d.s1_delta === 0 ? 'text-[#C084FC] font-bold' : 'text-[#D9D9D9]'}`}>
+                  <td className={`px-2.5 py-2.5 text-right ${d.s1_delta === 0 ? 'text-[#C084FC] font-bold' : 'text-[#D9D9D9]'}`}>
                     {d.s1.toFixed(3)}
                   </td>
-                  <td className={`px-2.5 py-1.5 text-right ${d.s2_delta === 0 ? 'text-[#C084FC] font-bold' : 'text-[#D9D9D9]'}`}>
+                  <td className={`px-2.5 py-2.5 text-right ${d.s2_delta === 0 ? 'text-[#C084FC] font-bold' : 'text-[#D9D9D9]'}`}>
                     {d.s2.toFixed(3)}
                   </td>
-                  <td className={`px-2.5 py-1.5 text-right ${d.s3_delta === 0 ? 'text-[#C084FC] font-bold' : 'text-[#D9D9D9]'}`}>
+                  <td className={`px-2.5 py-2.5 text-right ${d.s3_delta === 0 ? 'text-[#C084FC] font-bold' : 'text-[#D9D9D9]'}`}>
                     {d.s3.toFixed(3)}
                   </td>
-                  <td className="px-2.5 py-1.5 text-right text-white font-semibold">{d.total.toFixed(3)}</td>
+                  <td className="px-2.5 py-2.5 text-right text-white font-semibold">{d.total.toFixed(3)}</td>
                 </tr>
               ))}
             </tbody>

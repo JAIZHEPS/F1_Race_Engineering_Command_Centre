@@ -2,16 +2,16 @@ import { KpiTile, NoteBanner } from '../components/KpiTile';
 
 export function AboutView() {
   return (
-    <div className="space-y-4">
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
-        <KpiTile label="Event" value="Bahrain GP '24" sub="Sakhir · 5.412 km" accent="#E10600" />
+    <div className="space-y-6">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <KpiTile label="Event" value="Bahrain GP '24" sub="5.412 km · 15 turns · 3 DRS zones" accent="#E10600" />
         <KpiTile label="Session Key" value="9472" sub="OpenF1 Historical Race" accent="#00D4FF" />
         <KpiTile label="Stack" value="React + API" sub="Vite · TS · Tailwind · Starlette" accent="#00E676" />
         <KpiTile label="Auth Required" value="None" sub="No paid F1TV credentials" accent="#FFB703" />
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-        <div className="bg-[#0A0A0A] border border-[#242424] rounded-md p-4 space-y-2">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-4 space-y-2">
           <div className="text-[11px] font-semibold uppercase tracking-wider text-[#00D4FF]">
             Architecture &amp; Multi-Frame Wall
           </div>
@@ -25,7 +25,7 @@ export function AboutView() {
           </ul>
         </div>
 
-        <div className="bg-[#0A0A0A] border border-[#242424] rounded-md p-4 space-y-2">
+        <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-4 space-y-2">
           <div className="text-[11px] font-semibold uppercase tracking-wider text-[#00E676]">
             Data Source &amp; Scope
           </div>

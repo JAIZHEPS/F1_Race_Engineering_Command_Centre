@@ -25,8 +25,8 @@ export function GearsView() {
   const { kpis, gears, timeline } = data;
 
   return (
-    <div className="space-y-3.5">
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+    <div className="space-y-6">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <KpiTile
           label="Maximum Gear"
           value={`Gear ${kpis.max_gear}`}
@@ -58,7 +58,7 @@ export function GearsView() {
         <strong>Neutral Excluded &amp; Sampling Note:</strong> Gear <code>0</code> ({kpis.zero_gear_samples.toLocaleString()} stationary/pre-race samples) is separated from numbered gears 1–8. Due to asynchronous telemetry sampling, <strong>sample counts do not equal exact time spent in a gear.</strong>
       </NoteBanner>
 
-      <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-3">
+      <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-5">
         <div className="text-[11px] font-semibold uppercase tracking-wider text-[#A8A8A8] mb-2">
           Numbered Gear Sample Distribution (G1–G8)
         </div>
@@ -97,8 +97,8 @@ export function GearsView() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-        <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-3">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-5">
           <div className="text-[11px] font-semibold uppercase tracking-wider text-[#A8A8A8] mb-2">
             Average &amp; Peak Speed per Gear (km/h)
           </div>
@@ -132,7 +132,7 @@ export function GearsView() {
           </div>
         </div>
 
-        <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-3">
+        <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-5">
           <div className="text-[11px] font-semibold uppercase tracking-wider text-[#A8A8A8] mb-2">
             Mean Active Gear Timeline (30s bins)
           </div>

@@ -31,7 +31,7 @@ export function SpeedView() {
   const { kpis, timeline, speed_histogram, speed_vs_rpm } = data;
 
   return (
-    <div className="space-y-3.5">
+    <div className="space-y-6">
       {/* Scope Controls */}
       <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0A0A0A]/85 border border-[#242424] rounded-md px-3 py-2">
         <div className="flex items-center gap-1 bg-[#141414] border border-[#333333] rounded p-0.5 text-[10.5px] font-semibold">
@@ -74,7 +74,7 @@ export function SpeedView() {
       </div>
 
       {/* KPIs */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <KpiTile
           label="Max Speed"
           value={`${kpis.max_speed} km/h`}
@@ -104,7 +104,7 @@ export function SpeedView() {
       </div>
 
       {/* Speed Trace */}
-      <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-3">
+      <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-5">
         <div className="flex items-center justify-between mb-2">
           <span className="text-[11px] font-semibold uppercase tracking-wider text-[#A8A8A8]">
             VER #1 Speed Trace ({resample} aggregated)
@@ -159,8 +159,8 @@ export function SpeedView() {
       </div>
 
       {/* Histogram + Speed vs RPM */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-        <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-3">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-5">
           <div className="text-[11px] font-semibold uppercase tracking-wider text-[#A8A8A8] mb-2">
             Speed Distribution (20 km/h bins)
           </div>
@@ -186,7 +186,7 @@ export function SpeedView() {
           </div>
         </div>
 
-        <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-3">
+        <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-5">
           <div className="text-[11px] font-semibold uppercase tracking-wider text-[#A8A8A8] mb-2">
             Mean Speed vs Mean Engine RPM
           </div>

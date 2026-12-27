@@ -33,8 +33,8 @@ export function TiresView() {
     .sort((a, b) => (a.soft_minus_hard ?? 0) - (b.soft_minus_hard ?? 0));
 
   return (
-    <div className="space-y-3.5">
-      <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0A0A0A] border border-[#242424] rounded-md px-3 py-2">
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0A0A0A]/85 border border-[#242424] rounded-md px-3 py-2">
         <label className="flex items-center gap-2 text-[11.5px] text-[#D9D9D9] cursor-pointer">
           <input
             type="checkbox"
@@ -47,7 +47,7 @@ export function TiresView() {
         <span className="font-mono-num text-[10px] text-[#FFB703]">HARD / SOFT ONLY</span>
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <KpiTile
           label="HARD Avg Lap"
           value={hard ? `${hard.average_lap_time.toFixed(3)}s` : 'N/A'}
@@ -79,8 +79,8 @@ export function TiresView() {
         <strong>Descriptive Only:</strong> Only HARD and SOFT compounds exist in the dataset (no MEDIUM). Raw compound averages are <strong>not controlled tests</strong> — fuel load drops over race distance, stint lengths vary, and correlation does not prove causation.
       </NoteBanner>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-        <div className="bg-[#0A0A0A] border border-[#242424] rounded-md p-3">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-5">
           <div className="text-[11px] font-semibold uppercase tracking-wider text-[#A8A8A8] mb-2">
             Driver-wise SOFT minus HARD Avg Delta (s)
           </div>
@@ -102,7 +102,7 @@ export function TiresView() {
           </div>
         </div>
 
-        <div className="bg-[#0A0A0A] border border-[#242424] rounded-md p-3">
+        <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-5">
           <div className="text-[11px] font-semibold uppercase tracking-wider text-[#A8A8A8] mb-2">
             Mean Lap Time by Compound Across Race Laps
           </div>
@@ -121,7 +121,7 @@ export function TiresView() {
         </div>
       </div>
 
-      <div className="bg-[#0A0A0A] border border-[#242424] rounded-md overflow-hidden">
+      <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md overflow-hidden">
         <div className="px-3 py-2 bg-[#111111] border-b border-[#242424] text-[10.5px] font-semibold uppercase tracking-wider text-[#A8A8A8]">
           Precomputed Stint Performance Summary ({data.stints.length} stints)
         </div>
@@ -129,20 +129,20 @@ export function TiresView() {
           <table className="w-full text-left border-collapse">
             <thead className="sticky top-0 bg-[#111111]">
               <tr className="border-b border-[#242424] text-[9.5px] font-semibold uppercase tracking-wider text-[#8C8C8C]">
-                <th className="px-3 py-1.5">Driver</th>
-                <th className="px-3 py-1.5">Stint</th>
-                <th className="px-3 py-1.5">Compound</th>
-                <th className="px-3 py-1.5 text-right">Avg Lap</th>
-                <th className="px-3 py-1.5 text-right">Fastest</th>
-                <th className="px-3 py-1.5 text-right">Laps</th>
+                <th className="px-3 py-2.5">Driver</th>
+                <th className="px-3 py-2.5">Stint</th>
+                <th className="px-3 py-2.5">Compound</th>
+                <th className="px-3 py-2.5 text-right">Avg Lap</th>
+                <th className="px-3 py-2.5 text-right">Fastest</th>
+                <th className="px-3 py-2.5 text-right">Laps</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#1C1C1C] font-mono-num text-[11px]">
               {data.stints.map((s) => (
                 <tr key={`${s.driver_number}-${s.stint_number}`} className="hover:bg-[#141414]">
-                  <td className="px-3 py-1 text-white font-display font-bold">{s.driver_code}</td>
-                  <td className="px-3 py-1 text-[#A8A8A8]">S{s.stint_number}</td>
-                  <td className="px-3 py-1">
+                  <td className="px-3 py-2 text-white font-display font-bold">{s.driver_code}</td>
+                  <td className="px-3 py-2 text-[#A8A8A8]">S{s.stint_number}</td>
+                  <td className="px-3 py-2">
                     <span
                       className={`inline-block px-1.5 py-0.5 rounded text-[9.5px] font-bold border ${
                         s.compound === 'SOFT'
@@ -153,9 +153,9 @@ export function TiresView() {
                       {s.compound}
                     </span>
                   </td>
-                  <td className="px-3 py-1 text-right text-[#FFFFFF]">{s.average_lap_time.toFixed(3)}</td>
-                  <td className="px-3 py-1 text-right text-[#00E676]">{s.fastest_lap.toFixed(3)}</td>
-                  <td className="px-3 py-1 text-right text-[#A8A8A8]">{s.total_laps}</td>
+                  <td className="px-3 py-2 text-right text-[#FFFFFF]">{s.average_lap_time.toFixed(3)}</td>
+                  <td className="px-3 py-2 text-right text-[#00E676]">{s.fastest_lap.toFixed(3)}</td>
+                  <td className="px-3 py-2 text-right text-[#A8A8A8]">{s.total_laps}</td>
                 </tr>
               ))}
             </tbody>

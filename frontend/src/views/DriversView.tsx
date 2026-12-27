@@ -54,7 +54,7 @@ export function DriversView() {
   };
 
   return (
-    <div className="space-y-3.5">
+    <div className="space-y-6">
       {/* Controls Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0A0A0A]/85 border border-[#242424] rounded-md px-3 py-2">
         <div className="flex items-center gap-2">
@@ -100,7 +100,7 @@ export function DriversView() {
 
       {/* KPIs */}
       {bestAvg && (
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <KpiTile
             label="Best Avg Pace"
             value={`${bestAvg.driver_code} (#${bestAvg.driver_number})`}
@@ -131,7 +131,7 @@ export function DriversView() {
       )}
 
       {/* Ranked Chart */}
-      <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-3">
+      <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-5">
         <div className="text-[11px] font-semibold uppercase tracking-wider text-[#A8A8A8] mb-2">
           Ranked by {metric.replace('_', ' ')} (seconds)
         </div>
@@ -205,8 +205,8 @@ export function DriversView() {
             <tbody className="divide-y divide-[#1C1C1C] font-mono-num text-[11px]">
               {filtered.map((d) => (
                 <tr key={d.driver_number} className="hover:bg-[#141414] transition-colors">
-                  <td className="px-2.5 py-1.5 font-bold text-[#A8A8A8]">{d.pos}</td>
-                  <td className="px-2.5 py-1.5">
+                  <td className="px-2.5 py-2.5 font-bold text-[#A8A8A8]">{d.pos}</td>
+                  <td className="px-2.5 py-2.5">
                     <span className="flex items-center gap-2 font-sans">
                       <span
                         className="w-1 h-4 rounded-sm shrink-0"
@@ -216,27 +216,27 @@ export function DriversView() {
                       <span className="text-[10px] text-[#8C8C8C]">#{d.driver_number}</span>
                     </span>
                   </td>
-                  <td className="px-2.5 py-1.5 font-sans text-[#A8A8A8] hidden sm:table-cell">
+                  <td className="px-2.5 py-2.5 font-sans text-[#A8A8A8] hidden sm:table-cell">
                     {d.team}
                   </td>
-                  <td className="px-2.5 py-1.5 text-right text-[#FFFFFF]">
+                  <td className="px-2.5 py-2.5 text-right text-[#FFFFFF]">
                     {d.average_lap.toFixed(3)}
                   </td>
                   <td
-                    className={`px-2.5 py-1.5 text-right font-semibold ${
+                    className={`px-2.5 py-2.5 text-right font-semibold ${
                       d.is_purple_lap ? 'text-[#C084FC]' : 'text-[#00E676]'
                     }`}
                   >
                     {d.fastest_lap.toFixed(3)}
                   </td>
-                  <td className="px-2.5 py-1.5 text-right text-[#A8A8A8]">
+                  <td className="px-2.5 py-2.5 text-right text-[#A8A8A8]">
                     {d.slowest_lap.toFixed(3)}
                   </td>
-                  <td className="px-2.5 py-1.5 text-right text-[#00D4FF]">
+                  <td className="px-2.5 py-2.5 text-right text-[#00D4FF]">
                     {d.st_max ? `${d.st_max}` : '—'}
                   </td>
-                  <td className="px-2.5 py-1.5 text-right text-[#D9D9D9]">{d.total_laps}</td>
-                  <td className="px-2.5 py-1.5 hidden md:table-cell">
+                  <td className="px-2.5 py-2.5 text-right text-[#D9D9D9]">{d.total_laps}</td>
+                  <td className="px-2.5 py-2.5 hidden md:table-cell">
                     <div className="flex items-center gap-1">
                       {d.compounds.map((c, i) => (
                         <span

@@ -59,9 +59,9 @@ export function CompareView() {
   });
 
   return (
-    <div className="space-y-3.5">
+    <div className="space-y-6">
       {/* Driver Chip Selector */}
-      <div className="bg-[#0A0A0A] border border-[#242424] rounded-md p-2.5">
+      <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-2.5">
         <div className="flex items-center justify-between mb-2">
           <span className="text-[10px] font-semibold uppercase tracking-wider text-[#8C8C8C]">
             Select 2–5 Drivers to Compare
@@ -101,7 +101,7 @@ export function CompareView() {
       </div>
 
       {/* Head-to-Head Summary Table */}
-      <div className="bg-[#0A0A0A] border border-[#242424] rounded-md overflow-hidden">
+      <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
@@ -118,21 +118,21 @@ export function CompareView() {
             <tbody className="divide-y divide-[#1C1C1C] font-mono-num text-[11px]">
               {summary.map((s) => (
                 <tr key={s.driver_number} className="hover:bg-[#141414]">
-                  <td className="px-3 py-1.5 font-sans">
+                  <td className="px-3 py-2.5 font-sans">
                     <span className="inline-flex items-center gap-2">
                       <span className="w-1 h-4 rounded-sm" style={{ backgroundColor: s.team_color }} />
                       <span className="font-display font-bold text-white">{s.driver_code}</span>
                       <span className="text-[10px] text-[#8C8C8C] hidden sm:inline">{s.team}</span>
                     </span>
                   </td>
-                  <td className="px-3 py-1.5 text-right text-white">{s.average_lap.toFixed(3)}</td>
-                  <td className={`px-3 py-1.5 text-right ${s.gap_to_best === 0 ? 'text-[#00E676]' : 'text-[#A8A8A8]'}`}>
+                  <td className="px-3 py-2.5 text-right text-white">{s.average_lap.toFixed(3)}</td>
+                  <td className={`px-3 py-2.5 text-right ${s.gap_to_best === 0 ? 'text-[#00E676]' : 'text-[#A8A8A8]'}`}>
                     {s.gap_to_best === 0 ? 'REF' : `+${s.gap_to_best.toFixed(3)}`}
                   </td>
-                  <td className="px-3 py-1.5 text-right text-[#C084FC]">{s.fastest_lap.toFixed(3)}</td>
-                  <td className="px-3 py-1.5 text-right text-[#E5E7EB]">{s.HARD?.toFixed(3) ?? '—'}</td>
-                  <td className="px-3 py-1.5 text-right text-[#FF5A5F]">{s.SOFT?.toFixed(3) ?? '—'}</td>
-                  <td className="px-3 py-1.5 text-right text-[#00D4FF]">{s.st_max ? `${s.st_max}` : '—'}</td>
+                  <td className="px-3 py-2.5 text-right text-[#C084FC]">{s.fastest_lap.toFixed(3)}</td>
+                  <td className="px-3 py-2.5 text-right text-[#E5E7EB]">{s.HARD?.toFixed(3) ?? '—'}</td>
+                  <td className="px-3 py-2.5 text-right text-[#FF5A5F]">{s.SOFT?.toFixed(3) ?? '—'}</td>
+                  <td className="px-3 py-2.5 text-right text-[#00D4FF]">{s.st_max ? `${s.st_max}` : '—'}</td>
                 </tr>
               ))}
             </tbody>
@@ -141,7 +141,7 @@ export function CompareView() {
       </div>
 
       {/* Lap Trace */}
-      <div className="bg-[#0A0A0A] border border-[#242424] rounded-md p-3">
+      <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-5">
         <div className="text-[11px] font-semibold uppercase tracking-wider text-[#A8A8A8] mb-2">
           Lap-by-Lap Pace Progression
         </div>
@@ -169,8 +169,8 @@ export function CompareView() {
       </div>
 
       {/* Sector & Speed Trap Charts */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-        <div className="bg-[#0A0A0A] border border-[#242424] rounded-md p-3">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-5">
           <div className="text-[11px] font-semibold uppercase tracking-wider text-[#A8A8A8] mb-2">
             Sector Time Comparison (s)
           </div>
@@ -189,7 +189,7 @@ export function CompareView() {
           </div>
         </div>
 
-        <div className="bg-[#0A0A0A] border border-[#242424] rounded-md p-3">
+        <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-5">
           <div className="text-[11px] font-semibold uppercase tracking-wider text-[#A8A8A8] mb-2">
             Lap-Record Speed Traps (km/h)
           </div>

@@ -27,8 +27,8 @@ export function DrsView() {
   const catMap = Object.fromEntries(categories.map((c) => [c.short, c]));
 
   return (
-    <div className="space-y-3.5">
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+    <div className="space-y-6">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <KpiTile
           label="DRS ON (Confirmed)"
           value={(catMap['DRS ON']?.samples ?? 0).toLocaleString()}
@@ -61,8 +61,8 @@ export function DrsView() {
         Not every non-zero DRS state means the wing is open. Codes <code>10, 12, 14</code> = confirmed ON, <code>8</code> = eligible/detected, <code>0, 1</code> = confirmed OFF, and <code>2, 3</code> are preserved separately as <strong>Unknown / Indeterminate</strong> (not merged into OFF).
       </NoteBanner>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-        <div className="bg-[#0A0A0A] border border-[#242424] rounded-md p-3">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-5">
           <div className="flex items-center justify-between mb-2">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-[#A8A8A8]">
               Classified DRS States
@@ -106,7 +106,7 @@ export function DrsView() {
           </div>
         </div>
 
-        <div className="bg-[#0A0A0A] border border-[#242424] rounded-md p-3">
+        <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-5">
           <div className="text-[11px] font-semibold uppercase tracking-wider text-[#A8A8A8] mb-2">
             Speed at Non-OFF DRS Samples (code ≥ 2)
           </div>
@@ -146,7 +146,7 @@ export function DrsView() {
         </div>
       </div>
 
-      <div className="bg-[#0A0A0A] border border-[#242424] rounded-md overflow-hidden">
+      <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md overflow-hidden">
         <table className="w-full text-left border-collapse">
           <thead>
             <tr className="bg-[#111111] border-b border-[#242424] text-[10px] font-semibold uppercase tracking-wider text-[#8C8C8C]">
@@ -160,16 +160,16 @@ export function DrsView() {
           <tbody className="divide-y divide-[#1C1C1C] font-mono-num text-[11px]">
             {raw_codes.map((r) => (
               <tr key={r.code} className="hover:bg-[#141414]">
-                <td className="px-3 py-1.5 font-bold text-white">{r.code}</td>
-                <td className="px-3 py-1.5 font-sans">
+                <td className="px-3 py-2.5 font-bold text-white">{r.code}</td>
+                <td className="px-3 py-2.5 font-sans">
                   <span className="inline-flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full" style={{ backgroundColor: r.color }} />
                     <span className="text-[#D9D9D9]">{r.category}</span>
                   </span>
                 </td>
-                <td className="px-3 py-1.5 text-right text-[#FFFFFF]">{r.samples.toLocaleString()}</td>
-                <td className="px-3 py-1.5 text-right text-[#A8A8A8]">{r.pct.toFixed(4)}%</td>
-                <td className="px-3 py-1.5 text-right text-[#00D4FF]">{r.avg_speed.toFixed(1)} km/h</td>
+                <td className="px-3 py-2.5 text-right text-[#FFFFFF]">{r.samples.toLocaleString()}</td>
+                <td className="px-3 py-2.5 text-right text-[#A8A8A8]">{r.pct.toFixed(4)}%</td>
+                <td className="px-3 py-2.5 text-right text-[#00D4FF]">{r.avg_speed.toFixed(1)} km/h</td>
               </tr>
             ))}
           </tbody>

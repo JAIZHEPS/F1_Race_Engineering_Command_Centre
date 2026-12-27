@@ -22,8 +22,8 @@ export function StrategyView() {
   const lapTicks = [1, 10, 20, 30, 40, 50, data.max_lap];
 
   return (
-    <div className="space-y-3.5">
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+    <div className="space-y-6">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <KpiTile
           label="Top Strategy"
           value={`${topPattern?.drivers ?? 0} drivers`}
@@ -51,7 +51,7 @@ export function StrategyView() {
       </div>
 
       {/* Authentic F1 Pit-Wall Tire Stint Gantt Matrix */}
-      <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-3">
+      <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-5">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <span className="text-[11px] font-semibold uppercase tracking-wider text-[#A8A8A8]">
             Full-Field Tire Stint Strategy Wall (Ordered by Avg Pace)
@@ -132,8 +132,8 @@ export function StrategyView() {
       </div>
 
       {/* Patterns + Compound length summary */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-        <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-3">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-5">
           <div className="text-[11px] font-semibold uppercase tracking-wider text-[#A8A8A8] mb-2">
             Strategy Sequence Frequency
           </div>
@@ -150,13 +150,13 @@ export function StrategyView() {
           </div>
         </div>
 
-        <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-3">
+        <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-5">
           <div className="text-[11px] font-semibold uppercase tracking-wider text-[#A8A8A8] mb-2">
             Stint Length Summary by Compound
           </div>
           <div className="space-y-2.5 font-mono-num text-[11px]">
             {data.length_stats.map((ls) => (
-              <div key={ls.compound} className="bg-[#121212] border border-[#242424] rounded p-3">
+              <div key={ls.compound} className="bg-[#121212] border border-[#242424] rounded p-5">
                 <div className="flex items-center justify-between mb-1.5">
                   <span className="font-bold text-white flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: ls.color }} />
