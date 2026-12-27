@@ -26,6 +26,7 @@ const EDITORIAL_SECTIONS: {
   paragraph: string;
   meta: string;
   cta: string;
+  thumb?: { src: string; pos?: string };
 }[] = [
   {
     id: 'drivers',
@@ -35,6 +36,7 @@ const EDITORIAL_SECTIONS: {
       'Review every driver across the 2024 Bahrain Grand Prix with valid non-pit-out race laps filtered cleanly. Compare average pace, fastest single lap, slowest lap, speed-trap figures, and team-by-team performance in one sortable timing sheet.',
     meta: '20 DRIVERS · 1,086 VALID LAPS',
     cta: 'View Timing Sheet',
+    thumb: { src: '/frame-leclerc-win.jpg', pos: 'center 25%' },
   },
   {
     id: 'throttle_brake',
@@ -44,6 +46,7 @@ const EDITORIAL_SECTIONS: {
       'Inspect how Max Verstappen managed full-throttle deployment and braking zones across the entire session. Throttle bands break down accelerator usage from lift-and-coast to flat-out straights, alongside clear reporting on the binary brake switch signal.',
     meta: 'CAR #1 VER · 34,819 SAMPLES',
     cta: 'Open Throttle & Brake',
+    thumb: { src: '/frame-verstappen.jpg', pos: 'center 20%' },
   },
   {
     id: 'gears',
@@ -53,6 +56,7 @@ const EDITORIAL_SECTIONS: {
       'Explore recorded samples across gears one through eight with neutral gear separated so stationary grid periods never distort on-track figures. Paired speed-per-gear charts highlight the acceleration band and top-end gearing around Sakhir.',
     meta: '8-SPEED GEARBOX · NEUTRAL SEPARATED',
     cta: 'Inspect Gearbox',
+    thumb: { src: '/frame-cockpit-entry.png', pos: 'center 30%' },
   },
   {
     id: 'drs',
@@ -71,6 +75,7 @@ const EDITORIAL_SECTIONS: {
       'Follow field mean, median, and fastest lap progression as fuel burns off through the 57-lap race. Paginated rankings keep ten drivers per screen for clean readability, with a one-click toggle to evaluate pace with or without extreme outlier laps.',
     meta: 'PAGINATED 10 PER PAGE',
     cta: 'Analyze Lap Times',
+    thumb: { src: '/frame-grid-start.jpg', pos: 'center 62%' },
   },
   {
     id: 'sectors',
@@ -80,6 +85,7 @@ const EDITORIAL_SECTIONS: {
       'Break down Bahrain International Circuit into its three distinct sectors — power-sensitive straights, technical middle corners, and final-sector traction. View the quickest average driver in each sector and inspect the stacked composite lap total.',
     meta: '3 TIMED SECTORS',
     cta: 'Compare Sectors',
+    thumb: { src: '/frame-circuit-tower.png', pos: 'center 42%' },
   },
   {
     id: 'tires',
@@ -344,8 +350,8 @@ export function OverviewView({ onNavigate }: OverviewViewProps) {
           <div className="divide-y divide-[#222222]">
             {EDITORIAL_SECTIONS.map((item) => (
               <article key={item.id} className="py-6">
-                <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
-                  <div className="max-w-3xl space-y-2">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                  <div className="flex-1 max-w-3xl space-y-2">
                     <div className="flex flex-wrap items-center gap-3 font-mono-num text-[10.5px] font-bold tracking-[0.14em]">
                       <span className="text-[#E10600]">{item.category}</span>
                       <span className="text-[#404040]">|</span>
@@ -362,15 +368,28 @@ export function OverviewView({ onNavigate }: OverviewViewProps) {
                     <p className="text-[15px] text-[#BFBFBF] leading-relaxed">
                       {item.paragraph}
                     </p>
+                    <button
+                      onClick={() => nav(item.id)}
+                      className="mt-2 inline-flex items-center gap-2 font-display text-[12px] font-black uppercase tracking-wider text-white hover:text-[#E10600] border-b border-[#404040] hover:border-[#E10600] pb-1 transition-colors cursor-pointer"
+                    >
+                      {item.cta}
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
                   </div>
 
-                  <button
-                    onClick={() => nav(item.id)}
-                    className="self-start md:mt-6 shrink-0 inline-flex items-center gap-2 font-display text-[12px] font-black uppercase tracking-wider text-white hover:text-[#E10600] border-b border-[#404040] hover:border-[#E10600] pb-1 transition-colors cursor-pointer"
-                  >
-                    {item.cta}
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
+                  {item.thumb && (
+                    <button
+                      onClick={() => nav(item.id)}
+                      className="group shrink-0 w-full md:w-[270px] h-[160px] overflow-hidden border border-[#262626] hover:border-[#E10600] transition-colors cursor-pointer bg-[#0A0A0A]"
+                    >
+                      <img
+                        src={item.thumb.src}
+                        alt={item.title}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                        style={{ objectPosition: item.thumb.pos ?? 'center' }}
+                      />
+                    </button>
+                  )}
                 </div>
               </article>
             ))}

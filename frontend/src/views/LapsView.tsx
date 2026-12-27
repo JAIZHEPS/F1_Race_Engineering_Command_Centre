@@ -34,7 +34,7 @@ export function LapsView() {
 
   return (
     <div className="space-y-3.5">
-      <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0A0A0A] border border-[#242424] rounded-md px-3 py-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0A0A0A]/85 border border-[#242424] rounded-md px-3 py-2">
         <label className="flex items-center gap-2 text-[11.5px] text-[#D9D9D9] cursor-pointer">
           <input
             type="checkbox"
@@ -91,7 +91,7 @@ export function LapsView() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-        <div className="bg-[#0A0A0A] border border-[#242424] rounded-md p-3">
+        <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-3">
           <div className="text-[11px] font-semibold uppercase tracking-wider text-[#A8A8A8] mb-2">
             Average Lap Time (10 per page — Page {page}/{totalPages})
           </div>
@@ -125,7 +125,7 @@ export function LapsView() {
           </div>
         </div>
 
-        <div className="bg-[#0A0A0A] border border-[#242424] rounded-md p-3">
+        <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-3">
           <div className="text-[11px] font-semibold uppercase tracking-wider text-[#A8A8A8] mb-2">
             Fastest Lap Comparison (All 20)
           </div>
@@ -157,7 +157,7 @@ export function LapsView() {
         </div>
       </div>
 
-      <div className="bg-[#0A0A0A] border border-[#242424] rounded-md p-3">
+      <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-3">
         <div className="text-[11px] font-semibold uppercase tracking-wider text-[#A8A8A8] mb-2">
           Field Pace Evolution by Lap Number
         </div>

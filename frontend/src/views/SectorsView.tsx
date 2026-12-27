@@ -57,7 +57,7 @@ export function SectorsView() {
         />
       </div>
 
-      <div className="bg-[#0A0A0A] border border-[#242424] rounded-md p-3">
+      <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-3">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div className="flex items-center gap-1 bg-[#141414] border border-[#333333] rounded p-0.5 text-[10.5px] font-semibold">
             {(
@@ -118,7 +118,7 @@ export function SectorsView() {
         </div>
       </div>
 
-      <div className="bg-[#0A0A0A] border border-[#242424] rounded-md overflow-hidden">
+      <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>

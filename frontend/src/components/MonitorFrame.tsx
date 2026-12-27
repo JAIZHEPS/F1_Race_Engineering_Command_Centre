@@ -3,9 +3,14 @@ import type { ReactNode } from 'react';
 import { MODULES, MODULE_MAP } from '../modules';
 import type { ModuleId } from '../types';
 
-// Optional background photos assigned to specific monitor frames (more can be added here later)
+// Background photos assigned to monitor frames (4 remaining: drs, tires, compare, about)
 const FRAME_BACKGROUNDS: Partial<Record<ModuleId, { src: string; pos?: string }>> = {
+  drivers: { src: '/frame-leclerc-win.jpg', pos: 'center 28%' },
   speed: { src: '/frame-race-pack.jpg', pos: 'center 55%' },
+  throttle_brake: { src: '/frame-verstappen.jpg', pos: 'center 22%' },
+  gears: { src: '/frame-cockpit-entry.png', pos: 'center 35%' },
+  laps: { src: '/frame-grid-start.jpg', pos: 'center 60%' },
+  sectors: { src: '/frame-circuit-tower.png', pos: 'center 42%' },
   strategy: { src: '/frame-celebration.jpg', pos: 'center 25%' },
 };
 

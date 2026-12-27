@@ -56,7 +56,7 @@ export function DriversView() {
   return (
     <div className="space-y-3.5">
       {/* Controls Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0A0A0A] border border-[#242424] rounded-md px-3 py-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0A0A0A]/85 border border-[#242424] rounded-md px-3 py-2">
         <div className="flex items-center gap-2">
           <label className="text-[10px] uppercase tracking-wider text-[#8C8C8C] font-semibold">
             Team
@@ -131,7 +131,7 @@ export function DriversView() {
       )}
 
       {/* Ranked Chart */}
-      <div className="bg-[#0A0A0A] border border-[#242424] rounded-md p-3">
+      <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-3">
         <div className="text-[11px] font-semibold uppercase tracking-wider text-[#A8A8A8] mb-2">
           Ranked by {metric.replace('_', ' ')} (seconds)
         </div>
@@ -174,7 +174,7 @@ export function DriversView() {
       </div>
 
       {/* Timing Classification Table */}
-      <div className="bg-[#0A0A0A] border border-[#242424] rounded-md overflow-hidden">
+      <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>

@@ -32,7 +32,7 @@ export function ThrottleBrakeView() {
 
   return (
     <div className="space-y-3.5">
-      <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0A0A0A] border border-[#242424] rounded-md px-3 py-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0A0A0A]/85 border border-[#242424] rounded-md px-3 py-2">
         <div className="flex items-center gap-1 bg-[#141414] border border-[#333333] rounded p-0.5 text-[10.5px] font-semibold">
           <button
             onClick={() => setScope('full')}
@@ -101,7 +101,7 @@ export function ThrottleBrakeView() {
         <strong>Signal Definition:</strong> OpenF1 <code>brake</code> is a recorded <strong>binary switch ({kpis.brake_unique_values.join(' / ')})</strong>, <strong>not hydraulic brake pressure (bar)</strong>. Charts show % of samples active per interval.
       </NoteBanner>
 
-      <div className="bg-[#0A0A0A] border border-[#242424] rounded-md p-3">
+      <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-3">
         <div className="text-[11px] font-semibold uppercase tracking-wider text-[#00E676] mb-2">
           01 / Throttle Input ({resample} avg)
         </div>
@@ -137,7 +137,7 @@ export function ThrottleBrakeView() {
         </div>
       </div>
 
-      <div className="bg-[#0A0A0A] border border-[#242424] rounded-md p-3">
+      <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-3">
         <div className="text-[11px] font-semibold uppercase tracking-wider text-[#FF5A5F] mb-2">
           02 / Recorded Brake Signal Active ({resample} avg)
         </div>
@@ -173,7 +173,7 @@ export function ThrottleBrakeView() {
         </div>
       </div>
 
-      <div className="bg-[#0A0A0A] border border-[#242424] rounded-md p-3">
+      <div className="bg-[#0A0A0A]/85 border border-[#242424] rounded-md p-3">
         <div className="text-[11px] font-semibold uppercase tracking-wider text-[#A8A8A8] mb-2">
           Throttle Application Bands
         </div>
