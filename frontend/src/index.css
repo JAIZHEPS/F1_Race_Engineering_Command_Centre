@@ -152,13 +152,14 @@ body,
   animation: status-pulse 2s ease-in-out infinite;
 }
 
-/* Pure pitch-black editorial vignette overlays (zero blue tint) */
+/* High-clarity vignette: keeps drivers crisp & vivid, fades cleanly to pure black only behind text */
 .f1-hero-vignette {
   background: linear-gradient(
     180deg,
-    rgba(0, 0, 0, 0.28) 0%,
-    rgba(0, 0, 0, 0.08) 38%,
-    rgba(0, 0, 0, 0.72) 72%,
+    rgba(0, 0, 0, 0.08) 0%,
+    rgba(0, 0, 0, 0) 24%,
+    rgba(0, 0, 0, 0) 56%,
+    rgba(0, 0, 0, 0.62) 78%,
     #000000 100%
   );
 }

@@ -141,13 +141,16 @@ export function OverviewView({ onNavigate }: OverviewViewProps) {
 
   return (
     <div className="bg-black pb-16">
-      {/* HERO FRONT PAGE — FULL-BLEED DRIVERS PHOTO */}
+      {/* HERO FRONT PAGE — FULL-BLEED 3200x1800 HD DRIVERS PHOTO */}
       <section className="relative w-full overflow-hidden border-b-4 border-[#E10600] bg-black">
-        <div className="relative w-full h-[420px] sm:h-[520px] lg:h-[600px]">
+        <div className="relative w-full h-[460px] sm:h-[580px] lg:h-[680px] max-h-[80vh]">
           <img
-            src="/hero-drivers.jpg"
+            src="/hero-drivers-hd.webp"
             alt="Formula 1 Drivers Grid"
-            className="w-full h-full object-cover object-[center_18%]"
+            decoding="sync"
+            fetchPriority="high"
+            className="w-full h-full object-cover object-[center_18%] contrast-[1.03] saturate-[1.05]"
+            style={{ imageRendering: 'auto' }}
           />
           <div className="f1-hero-vignette absolute inset-0" />
 
