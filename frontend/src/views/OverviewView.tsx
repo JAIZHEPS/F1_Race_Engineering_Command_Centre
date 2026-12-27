@@ -166,15 +166,15 @@ export function OverviewView({ onNavigate }: OverviewViewProps) {
 
           <div className="absolute inset-x-0 bottom-0 px-5 sm:px-10 pb-8 sm:pb-12">
             <div className="max-w-5xl">
-              <div className="font-mono-num text-[11.5px] sm:text-[12.5px] font-bold tracking-[0.2em] text-[#FFD12E] uppercase mb-2.5">
+              <div className="inline-flex items-center bg-white text-black px-3.5 py-1 font-mono-num text-[11.5px] sm:text-[12px] font-bold tracking-[0.18em] uppercase mb-3 shadow-lg">
                 {event.circuit} · {event.location} · {event.date}
               </div>
-              <h1 className="font-f1-wide text-4xl sm:text-5xl lg:text-[66px] font-black leading-[0.95] text-white">
+              <h1 className="font-f1-wide text-4xl sm:text-5xl lg:text-[66px] font-black leading-[0.95] text-white drop-shadow-[0_6px_28px_rgba(0,0,0,0.9)]">
                 RACE ENGINEERING
                 <br />
                 <span className="text-[#E10600]">COMMAND</span> CENTRE
               </h1>
-              <p className="mt-4 max-w-2xl text-[15.5px] sm:text-[17.5px] text-[#E5E5E5] leading-relaxed">
+              <p className="mt-4 max-w-2xl text-[15.5px] sm:text-[17.5px] text-[#F0F0F0] leading-relaxed drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
                 Explore timing, telemetry, sector splits, and tire strategy from the 2024 season opener under the lights at Sakhir.
               </p>
 
@@ -363,9 +363,9 @@ export function OverviewView({ onNavigate }: OverviewViewProps) {
             </p>
           </div>
 
-          <div className="divide-y divide-[#222222]">
+          <div className="divide-y divide-[#1E1E1E]">
             {EDITORIAL_SECTIONS.map((item) => (
-              <article key={item.id} className="py-8">
+              <article key={item.id} className="f1-editorial-row py-8 px-3 -mx-3">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-7">
                   <div className="flex-1 max-w-3xl space-y-2.5">
                     <div className="flex flex-wrap items-center gap-3 font-mono-num text-[11px] font-bold tracking-[0.14em]">
@@ -554,6 +554,20 @@ export function OverviewView({ onNavigate }: OverviewViewProps) {
             ))}
           </div>
         </section>
+
+        {/* PREMIUM BRAND FOOTER */}
+        <footer className="pt-8 mt-6 border-t border-[#222222] flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <img src="/f1-logo.png" alt="Formula 1" className="h-8 w-auto object-contain opacity-95" />
+            <span className="h-5 w-[1px] bg-[#2E2E2E]" />
+            <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#8C8C8C]">
+              Race Engineering Command Centre · Bahrain GP 2024
+            </span>
+          </div>
+          <span className="font-mono-num text-[11px] text-[#707070]">
+            OPENF1 SESSION 9472 · HISTORICAL RACE DATA
+          </span>
+        </footer>
       </div>
     </div>
   );

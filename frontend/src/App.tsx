@@ -172,8 +172,10 @@ export function App() {
 
   return (
     <div className="h-screen w-screen flex flex-col overflow-hidden bg-black text-white">
-      {/* BROADER OFFICIAL FORMULA1.COM RED PRIMARY HEADER (80px) */}
-      <header className="h-20 shrink-0 bg-[#E10600] text-white flex items-center justify-between px-5 sm:px-8 z-30 shadow-lg">
+      {/* PREMIUM PITCH-BLACK OFFICIAL FORMULA 1 HEADER (84px) */}
+      <header className="relative h-[84px] shrink-0 bg-black/95 backdrop-blur-md text-white flex items-center justify-between px-5 sm:px-9 z-30">
+        <div className="f1-header-rule absolute bottom-0 inset-x-0 h-[2px]" />
+
         <div className="flex items-center gap-8 min-w-0">
           <button
             onClick={() => {
@@ -181,38 +183,45 @@ export function App() {
               setPrimaryModule('overview');
               setMaximizedSlot(null);
             }}
-            className="flex items-center gap-3.5 shrink-0 cursor-pointer"
+            className="flex items-center gap-4 shrink-0 cursor-pointer group"
             title="Return to Home"
           >
-            <span className="font-f1-wide italic font-black text-[38px] tracking-[-0.06em] leading-none text-white">
-              F1
-            </span>
-            <span className="hidden sm:block h-9 w-[2px] bg-white/40" />
-            <span className="hidden sm:block text-left leading-[1.08]">
-              <span className="block font-display text-[14px] font-black uppercase tracking-[0.14em]">
+            <img
+              src="/f1-logo.png"
+              alt="Formula 1"
+              className="h-11 sm:h-12 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+            />
+            <span className="hidden sm:block h-8 w-[1px] bg-[#2D2D2D]" />
+            <span className="hidden sm:block text-left leading-[1.12]">
+              <span className="block font-display text-[13px] font-black uppercase tracking-[0.16em] text-white">
                 Race Engineering
               </span>
-              <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/90 mt-0.5">
+              <span className="block text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#8E8E8E] mt-0.5">
                 Command Centre
               </span>
             </span>
           </button>
 
           {/* Clean, spacious 7-link primary nav + More dropdown */}
-          <nav className="hidden lg:flex items-center gap-1.5">
+          <nav className="hidden lg:flex items-center gap-1">
             {PRIMARY_NAV.map((link) => {
               const isActive = activeNavId === link.id;
               return (
                 <button
                   key={link.id}
                   onClick={() => handleNavClick(link.id)}
-                  className={`px-3.5 py-2.5 text-[13.5px] font-extrabold uppercase tracking-wide whitespace-nowrap transition-colors cursor-pointer border-b-[3px] ${
+                  className={`relative px-3.5 py-2.5 text-[13px] font-extrabold uppercase tracking-[0.06em] whitespace-nowrap transition-colors cursor-pointer ${
                     isActive
-                      ? 'border-white text-white bg-black/20'
-                      : 'border-transparent text-white/92 hover:text-white hover:bg-black/10'
+                      ? 'text-white'
+                      : 'text-[#B5B5B5] hover:text-white'
                   }`}
                 >
                   {link.label}
+                  <span
+                    className={`absolute bottom-0 left-3.5 right-3.5 h-[2px] transition-all duration-200 ${
+                      isActive ? 'bg-[#E10600] opacity-100' : 'bg-[#E10600] opacity-0'
+                    }`}
+                  />
                 </button>
               );
             })}
@@ -220,34 +229,39 @@ export function App() {
             <div className="relative" ref={moreRef}>
               <button
                 onClick={() => setMoreOpen((v) => !v)}
-                className={`inline-flex items-center gap-1 px-3.5 py-2.5 text-[13.5px] font-extrabold uppercase tracking-wide whitespace-nowrap transition-colors cursor-pointer border-b-[3px] ${
+                className={`relative inline-flex items-center gap-1 px-3.5 py-2.5 text-[13px] font-extrabold uppercase tracking-[0.06em] whitespace-nowrap transition-colors cursor-pointer ${
                   isMoreActive || moreOpen
-                    ? 'border-white text-white bg-black/20'
-                    : 'border-transparent text-white/92 hover:text-white hover:bg-black/10'
+                    ? 'text-white'
+                    : 'text-[#B5B5B5] hover:text-white'
                 }`}
               >
                 More
                 <ChevronDown className={`w-4 h-4 transition-transform ${moreOpen ? 'rotate-180' : ''}`} />
+                <span
+                  className={`absolute bottom-0 left-3.5 right-3.5 h-[2px] transition-all duration-200 ${
+                    isMoreActive || moreOpen ? 'bg-[#E10600] opacity-100' : 'opacity-0'
+                  }`}
+                />
               </button>
 
               {moreOpen && (
-                <div className="absolute left-0 top-full mt-1 w-72 bg-[#0A0A0A] border border-[#2E2E2E] shadow-2xl py-1.5 z-50">
+                <div className="absolute left-0 top-full mt-2 w-80 bg-[#080808]/98 backdrop-blur-md border border-[#262626] shadow-[0_20px_48px_rgba(0,0,0,0.85)] py-2 z-50">
                   {MORE_NAV.map((item) => {
                     const active = activeNavId === item.id;
                     return (
                       <button
                         key={item.id}
                         onClick={() => handleNavClick(item.id)}
-                        className={`w-full text-left px-4 py-2.5 transition-colors cursor-pointer border-l-2 ${
+                        className={`w-full text-left px-4 py-3 transition-colors cursor-pointer border-l-2 ${
                           active
-                            ? 'bg-[#1A1A1A] border-[#E10600]'
-                            : 'border-transparent hover:bg-[#141414]'
+                            ? 'bg-[#161616] border-[#E10600]'
+                            : 'border-transparent hover:bg-[#121212] hover:border-[#444444]'
                         }`}
                       >
                         <div className="font-display text-[13px] font-extrabold uppercase tracking-wide text-white">
                           {item.label}
                         </div>
-                        <div className="text-[11.5px] text-[#9A9A9A] mt-0.5">
+                        <div className="text-[11.5px] text-[#8E8E8E] mt-0.5">
                           {item.desc}
                         </div>
                       </button>
@@ -259,9 +273,9 @@ export function App() {
           </nav>
         </div>
 
-        <div className="hidden md:flex items-center gap-2.5 shrink-0">
-          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-black/30 font-mono-num text-[11.5px] font-bold tracking-wider">
-            <Radio className="w-3.5 h-3.5 text-[#00E676] pulse-dot" />
+        <div className="hidden md:flex items-center gap-3 shrink-0">
+          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#101010] border border-[#2B2B2B] font-mono-num text-[11px] font-bold tracking-[0.12em] text-white">
+            <Radio className="w-3.5 h-3.5 text-[#E10600] pulse-dot" />
             BAHRAIN 2024
           </span>
         </div>

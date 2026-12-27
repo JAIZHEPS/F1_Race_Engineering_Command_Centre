@@ -152,6 +152,20 @@ body,
   animation: status-pulse 2s ease-in-out infinite;
 }
 
+/* Smooth premium editorial transitions */
+.f1-editorial-row {
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.f1-editorial-row:hover {
+  background: linear-gradient(90deg, rgba(225, 6, 0, 0.05) 0%, rgba(12, 12, 12, 0.8) 50%, transparent 100%);
+}
+
+/* Luxury top laser accent */
+.f1-header-rule {
+  background: linear-gradient(90deg, #e10600 0%, #e10600 42%, #ff2b24 72%, #2a2a2a 100%);
+}
+
 /* High-clarity vignette: keeps drivers crisp & vivid, fades cleanly to pure black only behind text */
 .f1-hero-vignette {
   background: linear-gradient(
