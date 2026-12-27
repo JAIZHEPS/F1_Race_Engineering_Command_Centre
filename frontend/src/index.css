@@ -1,20 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  --bg-chassis: #07090e;
-  --bg-rail: #0b0f17;
-  --bg-panel: #101520;
-  --bg-panel-elevated: #141b29;
-  --border-hairline: #1e2736;
-  --border-strong: #2b384e;
+  /* Official Formula1.com dark theme palette */
+  --f1-bg: #15151e;
+  --f1-bg-deep: #0e0e15;
+  --f1-surface: #1d1d29;
+  --f1-surface-elevated: #252535;
+  --f1-border: #333346;
+  --f1-border-strong: #4a4a63;
   --f1-red: #e10600;
+  --f1-red-hover: #ff1e16;
   --f1-cyan: #00d4ff;
   --f1-green: #00e676;
-  --f1-amber: #ffb703;
-  --f1-purple: #a855f7;
-  --text-primary: #f1f5f9;
-  --text-secondary: #8b9bb4;
-  --text-muted: #5b6a82;
+  --f1-amber: #ffd12e;
+  --f1-purple: #b138ff;
+  --text-primary: #ffffff;
+  --text-secondary: #b6b6c9;
+  --text-muted: #7f7f99;
 }
 
 * {
@@ -26,22 +28,27 @@ body,
 #root {
   height: 100%;
   margin: 0;
-  background: var(--bg-chassis);
+  background: var(--f1-bg);
   color: var(--text-primary);
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-family: "Titillium Web", "Segoe UI", system-ui, sans-serif;
 }
 
-/* Subtle carbon/telemetry grid on main stage */
-.pitwall-canvas {
-  background-color: #07090e;
-  background-image:
-    linear-gradient(rgba(30, 39, 54, 0.22) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(30, 39, 54, 0.22) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-
+/* Official Formula1.com inspired wide display headings */
 .font-display {
-  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-family: "Archivo", "Titillium Web", sans-serif;
+  font-variation-settings: "wdth" 118;
+  letter-spacing: -0.015em;
+}
+
+.font-f1-wide {
+  font-family: "Archivo", "Titillium Web", sans-serif;
+  font-variation-settings: "wdth" 125;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.font-f1-body {
+  font-family: "Titillium Web", sans-serif;
 }
 
 .font-mono-num {
@@ -49,39 +56,79 @@ body,
   font-variant-numeric: tabular-nums;
 }
 
-/* Realistic pit-wall bezel frame */
+/* Main dark background matching formula1.com */
+.pitwall-canvas {
+  background-color: #15151e;
+}
+
+/* Hardware / Editorial F1 Monitor Frame */
 .pitwall-frame {
-  background: linear-gradient(180deg, #111724 0%, #0d121c 100%);
-  border: 1px solid #222e42;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 12px 32px rgba(0, 0, 0, 0.45);
+  background: #1a1a25;
+  border: 1px solid #2e2e40;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
 }
 
 .pitwall-frame:hover {
-  border-color: #2f3f59;
+  border-color: #3f3f57;
 }
 
-/* Custom thin motorsport scrollbars */
+/* Signature Formula1.com card with rounded top-right red/team accent border */
+.f1-corner-card {
+  position: relative;
+  background: #1e1e2b;
+  border-top: 2px solid var(--card-accent, #e10600);
+  border-right: 2px solid var(--card-accent, #e10600);
+  border-bottom: 1px solid #2e2e40;
+  border-left: 1px solid #2e2e40;
+  border-top-right-radius: 14px;
+  border-bottom-right-radius: 6px;
+  border-bottom-left-radius: 6px;
+  border-top-left-radius: 6px;
+  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.f1-corner-card:hover {
+  background: #252536;
+  transform: translateY(-2px);
+}
+
+/* Signature Formula1.com section heading border */
+.f1-heading-frame {
+  border-top: 6px solid #e10600;
+  border-right: 6px solid #e10600;
+  border-top-right-radius: 18px;
+  padding-top: 10px;
+  padding-right: 16px;
+}
+
+/* Official F1-style slant badge */
+.f1-slant {
+  transform: skewX(-12deg);
+}
+.f1-slant > * {
+  transform: skewX(12deg);
+}
+
+/* Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0e16;
+  background: #12121a;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #243146;
-  border-radius: 3px;
+  background: #38384d;
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #354764;
+  background: #e10600;
 }
 
-/* Smooth ticker ribbon */
+/* Ticker */
 @keyframes ticker-scroll {
   0% {
     transform: translateX(0);
@@ -94,34 +141,33 @@ body,
 .ticker-track {
   display: flex;
   width: max-content;
-  animation: ticker-scroll 42s linear infinite;
+  animation: ticker-scroll 44s linear infinite;
 }
 
 .ticker-track:hover {
   animation-play-state: paused;
 }
 
-/* Crisp custom status pulse */
 @keyframes status-pulse {
   0%, 100% {
     opacity: 1;
   }
   50% {
-    opacity: 0.45;
+    opacity: 0.4;
   }
 }
 
 .pulse-dot {
-  animation: status-pulse 2.2s ease-in-out infinite;
+  animation: status-pulse 2s ease-in-out infinite;
 }
 
-/* Subtle diagonal kerb accent bar */
-.f1-stripe {
-  background: repeating-linear-gradient(
-    -45deg,
-    #e10600,
-    #e10600 4px,
-    transparent 4px,
-    transparent 8px
+/* Hero editorial gradient overlay */
+.f1-hero-vignette {
+  background: linear-gradient(
+    180deg,
+    rgba(21, 21, 30, 0.25) 0%,
+    rgba(21, 21, 30, 0.08) 38%,
+    rgba(21, 21, 30, 0.72) 72%,
+    rgba(21, 21, 30, 0.98) 100%
   );
 }
