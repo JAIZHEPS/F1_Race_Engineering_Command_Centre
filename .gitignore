@@ -3,6 +3,9 @@ venv/
 .venv/
 env/
 
+# Node modules (frontend)
+frontend/node_modules/
+
 # Python cache & bytecode
 __pycache__/
 *.py[cod]

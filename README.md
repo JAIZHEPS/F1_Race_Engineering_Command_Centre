@@ -6,6 +6,26 @@ Designed to resemble a modern Formula 1 pit-wall command centre, the platform br
 
 ---
 
+## ⚡ Quick Launch — React Pit-Wall Command Centre (v2.0)
+
+The project now includes a **React 19 + TypeScript + Vite + Tailwind CSS + Recharts** multi-frame pit-wall UI powered by a **Python Starlette + Uvicorn REST API** (`api/server.py`), alongside the preserved Streamlit app (`main.py`).
+
+**Multi-Frame Layouts:**
+- **Broadcast Frame** — Live Timing Tower rail (`P1`–`P20`) + primary monitor + bottom telemetry ticker
+- **Single Frame** — Focused full-width deep-dive monitor
+- **Dual Split** — Two independent side-by-side monitors with per-frame feed switchers & maximize toggle
+- **Quad 2×2 Wall** — Four simultaneous pit-wall monitors (e.g., Speed, Strategy, Tires, Comparison)
+
+**Run the React Command Centre:**
+```powershell
+.\start_command_centre.ps1
+# OR:
+.\venv\Scripts\python.exe api/server.py
+```
+Open **http://localhost:8000** in your browser.
+
+---
+
 ## ✨ Features (12 Integrated Sections)
 
 | # | Section | Key Capabilities |
